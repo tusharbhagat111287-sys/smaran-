@@ -34,7 +34,7 @@ body{
     radial-gradient(circle at 88% 74%,rgba(245,184,65,0.10) 0%,transparent 44%);
   background-attachment:fixed;
   color:#eef2ff;
-  padding-bottom:22px;
+  padding-bottom:20px;
   text-align:center;
   user-select:none;
   touch-action:manipulation;
@@ -43,7 +43,7 @@ body{
 /* ═══ CRYSTAL FLOATING NAV DOCK ═══ */
 .nav-tabs{
   position:sticky;top:0;z-index:100;
-  padding:10px 12px;
+  padding:8px 12px;
   display:flex;justify-content:center;
   background:rgba(7,10,20,0.68);
   backdrop-filter:blur(22px) saturate(170%);
@@ -60,7 +60,7 @@ body{
   width:100%;max-width:340px;
 }
 .nt-btn{
-  flex:1;padding:9px 18px;border-radius:12px;
+  flex:1;padding:8px 18px;border-radius:12px;
   font-weight:700;font-size:12px;letter-spacing:1.2px;
   background:transparent;color:rgba(220,230,255,0.58);
   border:1px solid transparent;cursor:pointer;
@@ -74,7 +74,7 @@ body{
   text-shadow:0 0 10px rgba(56,232,255,0.75);
 }
 
-.c{padding:10px 10px 6px;max-width:540px;margin:auto}
+.c{padding:8px 10px 6px;max-width:540px;margin:auto}
 
 /* ═══ CRYSTAL GLASS CARD ═══ */
 .card{
@@ -83,14 +83,15 @@ body{
   backdrop-filter:blur(20px) saturate(165%);
   -webkit-backdrop-filter:blur(20px) saturate(165%);
   border-radius:22px;
-  padding:14px;
-  margin-bottom:12px;
+  padding:12px;
+  margin-bottom:11px;
   border:1px solid var(--glass-border);
   border-top:1px solid var(--glass-top);
   box-shadow:0 14px 36px rgba(0,0,0,0.52),inset 0 1px 0 rgba(255,255,255,0.16);
   overflow:hidden;
 }
 .hero-card{
+  padding:10px 12px 12px;
   background:linear-gradient(160deg,rgba(255,230,160,0.08) 0%,rgba(124,77,255,0.08) 38%,rgba(10,14,28,0.74) 100%);
   border-color:rgba(255,215,110,0.22);
   border-top-color:rgba(255,235,170,0.38);
@@ -98,37 +99,39 @@ body{
 
 /* ═══ HEADER & MODE BAR ═══ */
 .stat-hdr{
-  font-weight:900;font-size:17px;letter-spacing:1.8px;
-  margin-bottom:10px;
+  position:relative;z-index:4;
+  font-weight:900;font-size:18px;letter-spacing:1.8px;
+  margin-bottom:6px;
   background:linear-gradient(90deg,#f6d379 0%,#fff8dc 32%,#e4ab34 55%,#fff6d2 78%,#f6d379 100%);
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;
   filter:drop-shadow(0 2px 10px rgba(255,196,60,0.35));
 }
 .mode-bar{
-  background:rgba(5,8,18,0.52);
+  position:relative;z-index:4;
+  background:rgba(5,8,18,0.44);
   border:1px solid rgba(255,255,255,0.09);
-  border-radius:12px;
-  padding:6px 11px;
-  margin-bottom:10px;
-  font-size:11px;color:rgba(210,220,245,0.65);
+  border-radius:11px;
+  padding:5px 11px;
+  margin-bottom:4px;
+  font-size:11px;color:rgba(210,220,245,0.68);
   display:flex;justify-content:space-between;align-items:center;
-  box-shadow:inset 0 2px 6px rgba(0,0,0,0.45);
+  box-shadow:inset 0 2px 6px rgba(0,0,0,0.4);
 }
 .mode-bar span{font-weight:700;letter-spacing:0.3px}
 .mode-online{color:#00f59b;text-shadow:0 0 8px rgba(0,245,155,0.4)}
 .mode-local{color:#ffb74d;text-shadow:0 0 8px rgba(255,183,77,0.4)}
 .mode-off{color:#ff5c72;text-shadow:0 0 8px rgba(255,92,114,0.4)}
 
-/* ═══ HERO DARSHAN + CLOCK ROW ═══ */
+/* ═══ HERO DARSHAN + LARGE CLOCK ═══ */
 .stat-row{
   position:relative;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
-  padding:4px 0 8px;
+  padding:2px 0 4px;
 }
 .badge-col{
-  position:absolute;top:0;right:0;
+  position:absolute;top:2px;right:0;
   display:flex;flex-direction:column;gap:5px;align-items:flex-end;
-  z-index:3;
+  z-index:5;
 }
 .badge{
   font-size:9.5px;padding:4px 9px;border-radius:20px;
@@ -142,51 +145,60 @@ body{
 .badge.local{background:linear-gradient(135deg,#ff9800,#ef6c00)}
 
 .murti-wrap{
-  position:relative;width:108px;height:108px;
+  position:relative;
+  width:152px;height:152px;
   display:flex;align-items:center;justify-content:center;
-  margin:2px auto 10px;
+  margin:2px auto 6px;
 }
+/* 🌟 મોટા ગોલ્ડન કિરણો (ઉપરની લાઇન અને નીચે ઘડિયાળ સુધી ફેલાયેલા) 🌟 */
 .murti-wrap:before{
   content:'';position:absolute;top:50%;left:50%;
-  width:136px;height:136px;margin-top:-68px;margin-left:-68px;
+  width:244px;height:244px;
+  margin-top:-122px;margin-left:-122px;
   border-radius:50%;
-  background:repeating-conic-gradient(from 0deg,rgba(255,232,150,0.88) 0deg 3.5deg,transparent 3.5deg 30deg);
-  filter:blur(4px);opacity:0.8;
-  animation:mSpin 9s linear infinite;
+  background:repeating-conic-gradient(from 0deg,rgba(255,236,158,0.92) 0deg 3.5deg,transparent 3.5deg 24deg);
+  -webkit-mask-image:radial-gradient(circle,rgba(0,0,0,1) 46%,rgba(0,0,0,0.55) 62%,rgba(0,0,0,0) 74%);
+  mask-image:radial-gradient(circle,rgba(0,0,0,1) 46%,rgba(0,0,0,0.55) 62%,rgba(0,0,0,0) 74%);
+  filter:blur(3.5px);opacity:0.9;
+  animation:mSpin 10s linear infinite;
+  pointer-events:none;z-index:1;
 }
 .murti-wrap:after{
   content:'';position:absolute;inset:-4px;border-radius:50%;
-  border:1px solid rgba(255,225,130,0.38);
-  box-shadow:0 0 28px rgba(255,205,70,0.38),inset 0 0 16px rgba(255,215,100,0.25);
-  pointer-events:none;
+  border:1.5px solid rgba(255,225,130,0.45);
+  box-shadow:0 0 34px rgba(255,205,70,0.45),inset 0 0 18px rgba(255,215,100,0.3);
+  pointer-events:none;z-index:3;
 }
 @keyframes mSpin{to{transform:rotate(360deg)}}
 .center-murti{
-  position:relative;z-index:2;
-  width:98px;height:98px;border-radius:50%;
-  border:2.5px solid #ffd970;
-  box-shadow:0 0 22px rgba(255,210,75,0.75),0 0 42px rgba(180,100,255,0.32);
+  position:relative;z-index:3;
+  width:142px;height:142px;border-radius:50%;
+  border:3px solid #ffd970;
+  box-shadow:0 0 26px rgba(255,210,75,0.85),0 0 48px rgba(180,100,255,0.35);
   object-fit:cover;
 }
 
 .time-text{
-  font-size:24px;font-weight:800;letter-spacing:1.2px;
+  position:relative;z-index:4;
+  font-size:clamp(27px,8vw,38px);
+  font-weight:900;letter-spacing:0.6px;line-height:1.15;
   font-variant-numeric:tabular-nums;
   white-space:nowrap;
-  padding:4px 16px;border-radius:14px;
-  background:linear-gradient(90deg,#d7a63c 0%,#fff7d1 28%,#e2b249 52%,#fff6cc 76%,#d7a63c 100%);
+  padding:2px 6px;margin-top:2px;
+  background:linear-gradient(90deg,#d7a63c 0%,#fff9db 28%,#e6b74c 52%,#fff8d4 76%,#d7a63c 100%);
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-  filter:drop-shadow(0 3px 8px rgba(0,0,0,0.75));
+  filter:drop-shadow(0 3px 10px rgba(0,0,0,0.85));
 }
 
 /* ═══ CRYSTAL OLED STATUS BAR ═══ */
 .status-msg{
-  margin-top:8px;
-  background:linear-gradient(180deg,rgba(4,9,18,0.82),rgba(8,14,26,0.92));
+  position:relative;z-index:4;
+  margin-top:6px;
+  background:linear-gradient(180deg,rgba(4,9,18,0.86),rgba(8,14,26,0.94));
   color:var(--emerald);
   font-weight:800;font-size:15px;letter-spacing:0.8px;
   text-transform:uppercase;text-align:left;
-  padding:10px 14px;
+  padding:9px 14px;
   border-radius:13px;
   border:1px solid rgba(0,245,155,0.22);
   border-left:4px solid var(--emerald);
@@ -195,13 +207,13 @@ body{
 }
 
 /* ═══ QUICK ACTION CRYSTAL GRID ═══ */
-.q-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.q-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:11px}
 .q-btn{
   position:relative;overflow:hidden;
   border:1px solid rgba(255,255,255,0.14);
   border-top:1px solid rgba(255,255,255,0.28);
   border-radius:16px;
-  padding:14px 8px;
+  padding:13px 8px;
   color:#f4f7ff;font-weight:700;font-size:13.5px;letter-spacing:0.4px;
   width:100%;cursor:pointer;
   background:linear-gradient(160deg,rgba(255,255,255,0.11) 0%,rgba(255,255,255,0.03) 50%,rgba(14,18,34,0.72) 100%);
@@ -232,7 +244,7 @@ body{
 }
 
 /* ═══ TRACK DECK & CRYSTAL ORBS ═══ */
-.t-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.t-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}
 .sq-btn{
   width:46px;height:46px;border-radius:14px;flex-shrink:0;
   background:linear-gradient(155deg,rgba(56,232,255,0.18),rgba(12,18,34,0.8));
@@ -277,6 +289,7 @@ body{
   transition:all 0.18s ease;
 }
 .cir-btn:active{transform:scale(0.92)}
+.cir-btn svg{width:23px;height:23px;display:block;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.45))}
 .c-pur{border-bottom:3px solid #ce93d8;color:#e1bee7}
 .c-org{border-bottom:3px solid #ffb74d;color:#ffe0b2}
 .c-teal{border-bottom:3px solid #26c6da;color:#b2ebf2}
@@ -288,6 +301,13 @@ body{
   border-bottom:3px solid var(--emerald) !important;
   box-shadow:0 0 18px rgba(0,245,155,0.45),inset 0 0 12px rgba(0,245,155,0.25) !important;
   text-shadow:0 0 10px rgba(0,245,155,0.85);
+}
+#btnMute.act{
+  background:linear-gradient(155deg,rgba(255,77,109,0.34),rgba(54,10,20,0.92)) !important;
+  color:#ff8fa3 !important;
+  border:1px solid rgba(255,77,109,0.78) !important;
+  border-bottom:3px solid #ff4d6d !important;
+  box-shadow:0 0 18px rgba(255,77,109,0.48),inset 0 0 12px rgba(255,77,109,0.25) !important;
 }
 
 /* ═══ VOLUME & POWER HARDWARE TILES ═══ */
@@ -356,7 +376,7 @@ body{
 
 /* ═══ FOOTER SIGNATURE ═══ */
 .footer-sig{
-  margin-top:16px;font-size:11px;
+  margin-top:14px;font-size:11px;
   color:rgba(210,222,255,0.45);
   font-weight:700;letter-spacing:1.5px;
 }
@@ -504,7 +524,9 @@ input:checked+span:before{transform:translateX(20px);background:#fff}
 
 @media(max-width:360px){
   .cir-btn{width:44px;height:44px;font-size:17px}
-  .time-text{font-size:21px}
+  .cir-btn svg{width:20px;height:20px}
+  .murti-wrap{width:138px;height:138px}
+  .center-murti{width:130px;height:130px}
 }
 </style>
 </head>
@@ -554,8 +576,8 @@ input:checked+span:before{transform:translateX(20px);background:#fff}
         <button id="bDir" class="cir-btn c-pur" onclick="openTrackModal()">📂</button>
         <button class="cir-btn c-org" id="btnShuf" onclick="cmd('shuffle_start')">🔀</button>
         <button class="cir-btn c-org" id="btnRep" onclick="cmd('repeat_toggle')">🔁</button>
-        <button class="cir-btn c-pur" id="btnMute" onclick="cmd('toggle_mute')">🔊</button>
-        <button class="cir-btn c-teal" id="devMiniSpk" onclick="cmd('toggle_minispk')">📢<div style="font-size:7px;font-weight:800;margin-top:1px">M-SPK</div></button>
+        <button class="cir-btn c-pur" id="btnMute" onclick="cmd('toggle_mute')" aria-label="Mute Toggle"></button>
+        <button class="cir-btn c-teal" id="devMiniSpk" onclick="cmd('toggle_minispk')">🔊<div style="font-size:7px;font-weight:800;margin-top:1px">M-SPK</div></button>
         <button class="cir-btn c-red" id="btnStop" onclick="cmd('stop')">⏹</button>
       </div>
     </div>
@@ -702,6 +724,16 @@ const S_CONF = [
   {t:'lk',id:'bl7',type:'slot',lbl:'L7: Sunday',c:'#29b6f6',v:['bl7SH','bl7SM','bl7EH','bl7EM','enBl7']},
   {t:'lk',id:'bl8',type:'slot',lbl:'L8: Sunday',c:'#29b6f6',v:['bl8SH','bl8SM','bl8EH','bl8EM','enBl8']}
 ];
+
+// 🔊 UNMUTE / 🔇 MUTE CRYSTAL SVG ICONS
+const SVG_UNMUTE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" fill-opacity="0.22"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`;
+const SVG_MUTE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" fill-opacity="0.28"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`;
+
+function updateMuteIcon(isMuted) {
+  const b = document.getElementById('btnMute');
+  if (b) b.innerHTML = isMuted ? SVG_MUTE : SVG_UNMUTE;
+}
+
 let db, cmdRef, statusRef, setRef;
 let fbConnected = false;    
 let localConnected = false; 
@@ -874,6 +906,8 @@ function updateUI(d) {
   setDevState("devMix2",   d.mx2Power); 
   setDevState("devSpk",    d.spkPower);
   setDevState("btnMute",   d.isMute);
+  updateMuteIcon(!!d.isMute);
+
   if (d.utsavMode !== undefined) {
     const ub = document.getElementById('bUtsav');
     const tit = document.getElementById('set-title');
@@ -901,7 +935,7 @@ function cmd(a, f, t) {
   if(a==='toggle_spk')     document.getElementById('devSpk').classList.toggle('act');
   if(a==='repeat_toggle')  document.getElementById('btnRep').classList.toggle('act');
   if(a==='shuffle_start')  document.getElementById('btnShuf').classList.toggle('act');
-  if(a==='toggle_mute')    document.getElementById('btnMute').classList.toggle('act');
+  if(a==='toggle_mute')    { const mb=document.getElementById('btnMute'); mb.classList.toggle('act'); updateMuteIcon(mb.classList.contains('act')); }
   if(a==='toggle_utsav')   document.getElementById('bUtsav').classList.toggle('act');
   if(a==='restart_esp')    document.getElementById('bUtsav').classList.remove('act'); 
   if(a==='f4_n') { curTrack = (curTrack % TRACKS.length) + 1; isF4Playing = true; highlightActiveTrack(curTrack); }
@@ -1092,6 +1126,7 @@ function updateLocalClock() {
 setInterval(updateLocalClock, 1000);
 
 window.onload = () => {
+  updateMuteIcon(false);
   genSettings();
   loadCustomTrackList(); 
   initFB();          
@@ -1108,3 +1143,5 @@ window.onload = () => {
 </script>
 </body>
 </html>
+
+
