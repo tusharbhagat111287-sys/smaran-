@@ -2,16 +2,15 @@
 <html lang="gu">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=0">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=0,viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#070a14">
 <title>SARVOPARI DHAM NITYAM</title>
-<link rel="manifest" href="manifest.json?v=7">
+<link rel="preconnect" href="https://smaran-v1-default-rtdb.firebaseio.com" crossorigin>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="manifest" href="manifest.json?v=8">
 <link rel="icon" href="https://i.ibb.co/HpDS8yDF/apple-touch-icon.png">
 <link rel="apple-touch-icon" href="https://i.ibb.co/HpDS8yDF/apple-touch-icon.png">
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 
 <style>
 :root{
@@ -33,20 +32,19 @@ body{
     radial-gradient(circle at 12% 48%,rgba(0,196,255,0.09) 0%,transparent 45%),
     radial-gradient(circle at 88% 78%,rgba(245,184,65,0.09) 0%,transparent 45%);
   color:#eef2ff;
-  padding-bottom:8px;
+  padding-bottom:max(10px,env(safe-area-inset-bottom));
   text-align:center;
   user-select:none;
   touch-action:manipulation;
 }
 
-/* ═══ CRYSTAL FLOATING NAV DOCK ═══ */
 .nav-tabs{
   position:sticky;top:0;z-index:100;
-  padding:6px 10px;
+  padding:max(6px,env(safe-area-inset-top)) 10px 6px;
   display:flex;justify-content:center;
-  background:rgba(8,11,22,0.95);
+  background:rgba(8,11,22,0.96);
   border-bottom:1px solid rgba(255,255,255,0.1);
-  box-shadow:0 4px 16px rgba(0,0,0,0.48);
+  box-shadow:0 4px 14px rgba(0,0,0,0.48);
 }
 .nav-pill{
   display:flex;gap:5px;padding:3px;
@@ -61,19 +59,17 @@ body{
   font-weight:700;font-size:12px;letter-spacing:1.1px;
   background:transparent;color:rgba(220,230,255,0.62);
   border:1px solid transparent;cursor:pointer;
-  transition:transform 0.1s ease;
 }
 .nt-btn.act{
   color:#fff;
   background:linear-gradient(135deg,rgba(56,232,255,0.28) 0%,rgba(124,77,255,0.34) 100%);
   border:1px solid rgba(110,235,255,0.5);
-  box-shadow:0 3px 12px rgba(0,229,255,0.24),inset 0 1px 1px rgba(255,255,255,0.4);
+  box-shadow:0 3px 10px rgba(0,229,255,0.24),inset 0 1px 1px rgba(255,255,255,0.4);
   text-shadow:0 0 8px rgba(56,232,255,0.7);
 }
 
 .c{padding:6px 9px 5px;max-width:540px;margin:auto}
 
-/* ═══ CRYSTAL GLASS CARD ═══ */
 .card{
   position:relative;
   background:var(--glass-bg);
@@ -82,8 +78,9 @@ body{
   margin-bottom:8px;
   border:1px solid var(--glass-border);
   border-top:1px solid var(--glass-top);
-  box-shadow:0 9px 22px rgba(0,0,0,0.48),inset 0 1px 0 rgba(255,255,255,0.18);
+  box-shadow:0 8px 20px rgba(0,0,0,0.48),inset 0 1px 0 rgba(255,255,255,0.18);
   overflow:hidden;
+  contain:layout style;
 }
 .hero-card{
   padding:8px 10px 9px;
@@ -92,7 +89,6 @@ body{
   border-top-color:rgba(255,238,180,0.42);
 }
 
-/* ═══ ROYAL HEADER WITH RED FLAGS & GOLDEN SHADOW ═══ */
 .stat-hdr{
   position:relative;z-index:5;
   display:flex;align-items:center;justify-content:center;gap:6px;
@@ -103,16 +99,9 @@ body{
   color:#ffe38a;
   background:linear-gradient(120deg,#f0b630 0%,#fff6c8 26%,#ffd24c 50%,#fff7d2 74%,#e8a922 100%);
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-  filter:drop-shadow(0 2px 3px rgba(0,0,0,0.92)) drop-shadow(0 0 10px rgba(255,196,48,0.58));
 }
-.hdr-ico{
-  font-size:17px;line-height:1;
-  filter:drop-shadow(0 2px 3px rgba(0,0,0,0.88));
-}
-.hdr-flag{
-  width:19px;height:19px;flex-shrink:0;
-  filter:drop-shadow(0 2px 3px rgba(0,0,0,0.92)) drop-shadow(0 0 7px rgba(255,36,36,0.65));
-}
+.hdr-ico{font-size:17px;line-height:1}
+.hdr-flag{width:19px;height:19px;flex-shrink:0}
 
 .mode-bar{
   position:relative;z-index:5;
@@ -130,7 +119,6 @@ body{
 .mode-local{color:#ffb74d}
 .mode-off{color:#ff5c72}
 
-/* ═══ LEFT BIG MURTI + CHAKRA | RIGHT TOP CAPSULES + LOWER LARGE CLOCK ═══ */
 .stat-row{
   position:relative;
   display:flex;
@@ -146,40 +134,30 @@ body{
   flex-shrink:0;
   display:flex;align-items:center;justify-content:center;
   align-self:center;
+  contain:layout style;
 }
-
-/* 🌟 મોટું, સોફ્ટ બ્લર ગોળ ફરતું ચક્ર / તેજ (60FPS સ્મૂધ) 🌟 */
+/* 🌟 60 FPS GPU-ONLY STATIC CANVAS CHAKRA (ZERO STUTTER) 🌟 */
 .murti-rays{
   position:absolute;
   top:50%;left:50%;
   width:170px;height:170px;
   margin-top:-85px;margin-left:-85px;
-  border-radius:50%;
-  background:repeating-conic-gradient(
-    from 0deg,
-    rgba(255,244,196,0.94) 0deg 5deg,
-    rgba(255,216,104,0.48) 5deg 11deg,
-    rgba(255,216,104,0) 11deg 30deg
-  );
-  -webkit-mask-image:radial-gradient(circle closest-side,rgba(0,0,0,1) 66%,rgba(0,0,0,0.68) 79%,rgba(0,0,0,0.22) 91%,rgba(0,0,0,0) 100%);
-  mask-image:radial-gradient(circle closest-side,rgba(0,0,0,1) 66%,rgba(0,0,0,0.68) 79%,rgba(0,0,0,0.22) 91%,rgba(0,0,0,0) 100%);
-  filter:blur(2.6px);
-  opacity:0.94;
-  will-change:transform;
-  transform:translate3d(0,0,0);
-  animation:mSpin 9s linear infinite;
   pointer-events:none;
   z-index:1;
+  will-change:transform;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  animation:mSpin 9s linear infinite;
 }
 @keyframes mSpin{
-  from{transform:translate3d(0,0,0) rotate(0deg)}
-  to{transform:translate3d(0,0,0) rotate(360deg)}
+  from{transform:rotate3d(0,0,1,0deg)}
+  to{transform:rotate3d(0,0,1,360deg)}
 }
 .center-murti{
   position:relative;z-index:3;
   width:118px;height:118px;border-radius:50%;
   border:3px solid #ffdd76;
-  box-shadow:0 0 22px rgba(255,212,78,0.9),0 0 40px rgba(255,180,40,0.38);
+  box-shadow:0 0 20px rgba(255,212,78,0.85),0 0 36px rgba(255,180,40,0.34);
   object-fit:cover;
   display:block;
 }
@@ -203,12 +181,11 @@ body{
   background:linear-gradient(135deg,#00c853,#009624);
   color:#fff;text-align:center;
   border:1px solid rgba(255,255,255,0.3);
-  box-shadow:0 2px 8px rgba(0,0,0,0.35),inset 0 1px 1px rgba(255,255,255,0.4);
+  box-shadow:0 2px 6px rgba(0,0,0,0.35),inset 0 1px 1px rgba(255,255,255,0.4);
 }
 .badge.offline{background:linear-gradient(135deg,#ff3d57,#c62828)}
 .badge.local{background:linear-gradient(135deg,#ff9800,#ef6c00)}
 
-/* ✨ બીજા ફોટા જેવી જ મોટી, ચોખ્ખી અને નીચે સેટ કરેલી ક્રિસ્ટલ ગોલ્ડ ઘડિયાળ ✨ */
 .time-text{
   font-family:'Segoe UI',Roboto,sans-serif;
   font-size:clamp(24px,7.1vw,29.5px);
@@ -220,12 +197,11 @@ body{
   text-align:right;
   margin-bottom:-2px;
   color:#ffe799;
-  background:linear-gradient(to right,#C89529 0%,#FFF8D2 25%,#D9A534 50%,#FFF9D9 75%,#C89529 100%);
+  background:linear-gradient(to right,#D19B2B 0%,#FFF8D2 25%,#E0AC3A 50%,#FFF9D9 75%,#D19B2B 100%);
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-  filter:drop-shadow(0 3px 5px rgba(0,0,0,0.85)) drop-shadow(0 0 8px rgba(255,212,78,0.32));
+  contain:layout style;
 }
 
-/* ═══ CRYSTAL OLED STATUS BAR ═══ */
 .status-msg{
   position:relative;z-index:5;
   margin-top:6px;
@@ -239,9 +215,9 @@ body{
   border-left:4px solid var(--emerald);
   box-shadow:inset 0 2px 7px rgba(0,0,0,0.7);
   overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
+  contain:layout style;
 }
 
-/* ═══ QUICK ACTION CRYSTAL GRID ═══ */
 .q-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
 .q-btn{
   position:relative;overflow:hidden;
@@ -251,8 +227,8 @@ body{
   padding:11px 6px;
   color:#f4f7ff;font-weight:700;font-size:13.5px;letter-spacing:0.35px;
   width:100%;cursor:pointer;
-  box-shadow:0 5px 14px rgba(0,0,0,0.42),inset 0 1px 1px rgba(255,255,255,0.24);
-  transition:transform 0.1s ease;
+  box-shadow:0 5px 12px rgba(0,0,0,0.42),inset 0 1px 1px rgba(255,255,255,0.24);
+  transition:transform 0.08s ease;
   touch-action:manipulation;
 }
 .q-btn:active{transform:scale(0.95)}
@@ -267,11 +243,10 @@ body{
   color:#8affcf !important;
   border:1px solid rgba(0,245,155,0.7) !important;
   border-bottom:3.5px solid var(--emerald) !important;
-  box-shadow:0 0 16px rgba(0,245,155,0.36),inset 0 1px 2px rgba(255,255,255,0.34) !important;
-  text-shadow:0 0 9px rgba(0,245,155,0.75) !important;
+  box-shadow:0 0 14px rgba(0,245,155,0.34),inset 0 1px 2px rgba(255,255,255,0.34) !important;
+  text-shadow:0 0 8px rgba(0,245,155,0.7) !important;
 }
 
-/* ═══ TRACK DECK & CRYSTAL ORBS ═══ */
 .t-row{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-bottom:9px}
 .sq-btn{
   width:42px;height:42px;border-radius:13px;flex-shrink:0;
@@ -281,8 +256,8 @@ body{
   border-bottom:3px solid var(--cyan);
   color:#9ef4ff;font-size:17px;
   display:flex;align-items:center;justify-content:center;cursor:pointer;
-  box-shadow:0 4px 12px rgba(0,0,0,0.42),inset 0 1px 1px rgba(255,255,255,0.3);
-  transition:transform 0.1s ease;
+  box-shadow:0 4px 10px rgba(0,0,0,0.42),inset 0 1px 1px rgba(255,255,255,0.3);
+  transition:transform 0.08s ease;
 }
 .sq-btn:active{transform:scale(0.92)}
 
@@ -293,14 +268,15 @@ body{
   border:1px solid rgba(56,232,255,0.45);
   display:flex;align-items:center;justify-content:center;
   font-size:13.5px;color:#7ef0ff;font-weight:800;letter-spacing:0.4px;
-  box-shadow:inset 0 2px 9px rgba(0,0,0,0.7);
+  box-shadow:inset 0 2px 8px rgba(0,0,0,0.7);
   overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
   text-shadow:0 0 8px rgba(56,232,255,0.55);
+  contain:layout style;
 }
 .t-name.act{
   background:linear-gradient(180deg,#052516,#0a3620);
   color:#8affcf;border-color:rgba(0,245,155,0.72);
-  box-shadow:inset 0 2px 9px rgba(0,0,0,0.6),0 0 12px rgba(0,245,155,0.28);
+  box-shadow:inset 0 2px 8px rgba(0,0,0,0.6),0 0 10px rgba(0,245,155,0.28);
   text-shadow:0 0 9px rgba(0,245,155,0.75);
 }
 
@@ -312,8 +288,8 @@ body{
   background:linear-gradient(155deg,#262e47,#101526);
   border:1px solid rgba(255,255,255,0.16);
   border-top:1px solid rgba(255,255,255,0.36);
-  box-shadow:0 5px 12px rgba(0,0,0,0.44),inset 0 1px 1px rgba(255,255,255,0.28);
-  transition:transform 0.1s ease;
+  box-shadow:0 4px 10px rgba(0,0,0,0.44),inset 0 1px 1px rgba(255,255,255,0.28);
+  transition:transform 0.08s ease;
 }
 .cir-btn:active{transform:scale(0.91)}
 .cir-btn svg{width:22px;height:22px;display:block}
@@ -326,17 +302,16 @@ body{
   color:#8affcf !important;
   border:1px solid rgba(0,245,155,0.72) !important;
   border-bottom:3px solid var(--emerald) !important;
-  box-shadow:0 0 14px rgba(0,245,155,0.42),inset 0 1px 1px rgba(255,255,255,0.32) !important;
+  box-shadow:0 0 12px rgba(0,245,155,0.4),inset 0 1px 1px rgba(255,255,255,0.32) !important;
 }
 #btnMute.act{
   background:linear-gradient(155deg,#6b192c,#360a14) !important;
   color:#ff8fa3 !important;
   border:1px solid rgba(255,77,109,0.78) !important;
   border-bottom:3px solid #ff4d6d !important;
-  box-shadow:0 0 14px rgba(255,77,109,0.45) !important;
+  box-shadow:0 0 12px rgba(255,77,109,0.45) !important;
 }
 
-/* ═══ VOLUME & POWER HARDWARE TILES ═══ */
 .row-6{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:5px}
 .row-6 .tile-btn,.row-6 .vol-box{flex:1;min-width:0;padding:8px 2px 7px}
 .c-row{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:0}
@@ -353,8 +328,8 @@ body{
   border-top:1px solid rgba(255,255,255,0.3);
   cursor:pointer;
   background:linear-gradient(160deg,#242b43,#101424);
-  box-shadow:0 5px 12px rgba(0,0,0,0.42),inset 0 1px 1px rgba(255,255,255,0.24);
-  transition:transform 0.1s ease;
+  box-shadow:0 4px 10px rgba(0,0,0,0.42),inset 0 1px 1px rgba(255,255,255,0.24);
+  transition:transform 0.08s ease;
 }
 .tile-btn .icon{font-size:16.5px;margin-bottom:2px}
 .c-row .tile-btn:after{
@@ -382,7 +357,7 @@ body{
   color:#8affcf !important;
   border:1px solid rgba(0,245,155,0.68) !important;
   border-bottom:3px solid var(--emerald) !important;
-  box-shadow:0 0 14px rgba(0,245,155,0.36),inset 0 1px 1px rgba(255,255,255,0.32) !important;
+  box-shadow:0 0 12px rgba(0,245,155,0.34),inset 0 1px 1px rgba(255,255,255,0.32) !important;
 }
 
 .vol-box{
@@ -393,19 +368,17 @@ body{
   display:flex;align-items:center;justify-content:center;
   font-size:20px;font-weight:900;font-variant-numeric:tabular-nums;
   color:#ffe694;
-  text-shadow:0 0 9px rgba(255,200,60,0.55);
+  text-shadow:0 0 8px rgba(255,200,60,0.5);
   box-shadow:inset 0 2px 7px rgba(0,0,0,0.75);
 }
 .round-btn{border-radius:22px !important}
 
-/* ═══ FOOTER SIGNATURE ═══ */
 .footer-sig{
   margin-top:6px;font-size:10px;
   color:rgba(210,222,255,0.48);
   font-weight:700;letter-spacing:1.2px;
 }
 
-/* ═══ TOAST ═══ */
 #toast{
   visibility:hidden;
   background:#121a2e;
@@ -413,13 +386,12 @@ body{
   border:1px solid rgba(0,245,155,0.5);
   padding:10px 22px;position:fixed;bottom:24px;left:50%;transform:translateX(-50%);
   border-radius:30px;z-index:1100;font-weight:700;font-size:13px;
-  box-shadow:0 10px 26px rgba(0,0,0,0.65);
+  box-shadow:0 10px 24px rgba(0,0,0,0.65);
   white-space:nowrap;
 }
 .toast-show{visibility:visible !important;animation:fade 2.5s ease}
 @keyframes fade{0%{opacity:0;transform:translate(-50%,10px)}15%{opacity:1;transform:translate(-50%,0)}85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,8px)}}
 
-/* ═══ SETTINGS VIEW (FAST CRYSTAL) ═══ */
 #view-sett{display:none}
 #set-title{
   font-size:14.5px;font-weight:800;letter-spacing:1px;
@@ -448,7 +420,7 @@ body{
   border:1px solid rgba(255,255,255,0.12);
   border-top:1px solid rgba(255,255,255,0.22);
   border-left:4px solid #ff9800;
-  box-shadow:0 6px 16px rgba(0,0,0,0.38);
+  box-shadow:0 6px 14px rgba(0,0,0,0.38);
 }
 .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:800;font-size:13px;letter-spacing:0.3px}
 .rw{
@@ -491,12 +463,10 @@ input:checked+span:before{transform:translateX(20px);background:#fff}
   padding:14px;width:100%;border-radius:15px;
   font-weight:900;font-size:14px;letter-spacing:0.8px;
   cursor:pointer;margin-top:8px;
-  box-shadow:0 8px 20px rgba(0,230,118,0.32);
-  transition:transform 0.1s ease;
+  box-shadow:0 8px 18px rgba(0,230,118,0.32);
 }
 .sync-btn:active{transform:scale(0.98)}
 
-/* ═══ CRYSTAL TRACK MODAL ═══ */
 .modal{
   display:none;position:fixed;inset:0;
   background:rgba(4,6,14,0.84);
@@ -508,7 +478,7 @@ input:checked+span:before{transform:translateX(20px);background:#fff}
   border-radius:20px;
   border:1px solid rgba(0,245,155,0.45);
   border-top:1px solid rgba(180,255,230,0.5);
-  box-shadow:0 20px 50px rgba(0,0,0,0.75);
+  box-shadow:0 20px 44px rgba(0,0,0,0.75);
   display:flex;flex-direction:column;overflow:hidden;
 }
 .modal-header{
@@ -537,7 +507,7 @@ input:checked+span:before{transform:translateX(20px);background:#fff}
 .t-item.active-track{
   background:linear-gradient(135deg,#0d4f36,#082d1e);
   color:#8affcf;border:1.5px solid var(--emerald);
-  box-shadow:0 0 14px rgba(0,245,155,0.26);
+  box-shadow:0 0 12px rgba(0,245,155,0.26);
 }
 
 @media(max-width:375px){
@@ -596,8 +566,8 @@ input:checked+span:before{transform:translateX(20px);background:#fff}
       </div>
       <div class="stat-row">
         <div class="murti-wrap">
-          <div class="murti-rays" aria-hidden="true"></div>
-          <img src="https://i.ibb.co/HpDS8yDF/apple-touch-icon.png" class="center-murti" alt="Bhagwan Darshan">
+          <canvas id="raysCanvas" class="murti-rays" width="220" height="220" aria-hidden="true"></canvas>
+          <img src="./icon.png" onerror="this.onerror=null;this.src='https://i.ibb.co/HpDS8yDF/apple-touch-icon.png';" class="center-murti" alt="Bhagwan Darshan">
         </div>
         <div class="right-info">
           <div class="badge-col">
@@ -614,7 +584,7 @@ input:checked+span:before{transform:translateX(20px);background:#fff}
       <button id="bMan" class="q-btn b-blu" onclick="cmd('play_mangla')">Mangla</button>
       <button id="bArt" class="q-btn b-org" onclick="cmd('play',1,9)">Arti &amp; Jay</button>
       <button id="bTodA" class="q-btn b-yel" onclick="cmd('play_arti')">today's Arti</button>
-      <button id="bTodG" class="q-btn b-grn" onclick="cmd('play_godi')">today's Godi</button>  
+      <button id="bTodG" class="q-btn b-grn" onclick="cmd('play_godi')">today's Godi</button>
       <button id="bD1" class="q-btn b-pur" onclick="cmd('play_dhun1')">Dhun Morning</button>
       <button id="bD2" class="q-btn b-pur" onclick="cmd('play_dhun2')">Dhun Evening</button>
     </div>
@@ -653,7 +623,8 @@ input:checked+span:before{transform:translateX(20px);background:#fff}
       </div>
     </div>
 
-    <div class="footer-sig"> SARVOPARI·CRYSTAL·PREMIUM·SMARAN.V2·ESP·S3.17-12-2026
+    <div class="footer-sig">
+      SARVOPARI · TURBO CRYSTAL · ONLINE &amp; OFFLINE EDITION
     </div>
   </div>
 
@@ -687,9 +658,6 @@ input:checked+span:before{transform:translateX(20px);background:#fff}
 </div>
 
 <script>
-// ════════════════════════════════════════
-// CONFIG (100% UNCHANGED)
-// ════════════════════════════════════════
 const FB_CONFIG = {
   apiKey:"AIzaSyD7yn5qvHzhNBKc3BIITR5jd9sVwqCjhUQ",
   authDomain:"smaran-v1.firebaseapp.com",
@@ -700,7 +668,8 @@ const FB_CONFIG = {
   appId:"1:29055392334:web:ab4e784646ab1cbbe9011f"
 };
 
-const LOCAL_IP = "192.168.4.2"; 
+const LOCAL_IP = "192.168.4.2";
+const IS_APP = (location.hostname === 'localhost' || location.protocol === 'capacitor:' || location.protocol === 'file:');
 
 const TRACKS = ["ORDA-SARADHAR","ORA AAVO-GURUJI","ORDA-KUNDAL","MAHATMAY CHINTA","SUKH CHINTA MANI","MURTI CHINTA MANI","THAL CHINTA MANI","TERE DWAR PADYO","Naval snehi nathji","Shriji daya karo","Aekalda kem rahevay","Prabhu tam vina","Tum mere swami","Kyare have dekhu","Dukhi divas ne rat","Mara nath mara nath","Aakhadiyo aklay","Dhun_Amrut swami","DHUN VED mandir","JAMO JAMO mara","CHESHTA","RAM & CHESHTA","VISHVESO·CHESHTA","CHALISA DHUN","ANNAKUT AAROGO","SARJANAM","SHREEJI CHALISA","MO SAM KOUN KUTIL","Track 29","Track 30","Track 31","Track 32","Track 33","Track 34","Track 35","Track 36","Track 37","Track 38","Track 39","Track 40"];
 
@@ -713,7 +682,6 @@ const S_CONF = [
   {t:'g',id:'sb',type:'bell',lbl:'Sunday Bell (Sun)',c:'#ff9800',v:['sunBH','sunBM','enSunB']},
   {t:'g',id:'sg',type:'bell',lbl:'Sunday Godi (Sun)',c:'#00e676',v:['sunGH','sunGM','enSunG']},
   {t:'g',id:'ds',type:'slot',lbl:'Sun Dhun (Sun)',c:'#29b6f6',v:['dhSH','dhSM','dhEH','dhEM','enDS']},
-
   {t:'a',id:'a1',type:'slot',lbl:'A1: Morning 1 (Everyday)',c:'#00e676',v:['a1SH','a1SM','a1EH','a1EM','enA1']},
   {t:'a',id:'a2',type:'slot',lbl:'A2: Morning 2 (Everyday)',c:'#00e676',v:['a2SH','a2SM','a2EH','a2EM','enA2']},
   {t:'a',id:'a3',type:'slot',lbl:'A3: Mon-Sat 4-6:15pm',c:'#ff9800',v:['a3SH','a3SM','a3EH','a3EM','enA3']},
@@ -724,21 +692,18 @@ const S_CONF = [
   {t:'a',id:'as1',type:'slot',lbl:'AS1: Sat Eve 1',c:'#ffb74d',v:['as1H','as1M','ae1H','ae1M','enAs1']},
   {t:'a',id:'as2',type:'slot',lbl:'AS2: Sat Eve 2',c:'#ffb74d',v:['as2H','as2M','ae2H','ae2M','enAs2']},
   {t:'a',id:'a5',type:'slot',lbl:'A5: Sun 4-9:15pm',c:'#29b6f6',v:['a5SH','a5SM','a5EH','a5EM','enA5']},
-
   {t:'ma',id:'mas1',type:'slot',lbl:'MA1: Morning 1 (Everyday)',c:'#26c6da',v:['maS1H','maS1M','maE1H','maE1M','enMaS1']},
   {t:'ma',id:'mas6',type:'slot',lbl:'MA6: Morning 2 (Everyday)',c:'#26c6da',v:['maS6H','maS6M','maE6H','maE6M','enMaS6']},
   {t:'ma',id:'mas2',type:'slot',lbl:'MA2: Mon-Sat 1',c:'#26c6da',v:['maS2H','maS2M','maE2H','maE2M','enMaS2']},
   {t:'ma',id:'mas3',type:'slot',lbl:'MA3: Mon-Sat 2',c:'#26c6da',v:['maS3H','maS3M','maE3H','maE3M','enMaS3']},
   {t:'ma',id:'masun',type:'slot',lbl:'MA4: Sun 1',c:'#ffd54f',v:['maSunH','maSunM','maESunH','maESunM','enMaSun']},
   {t:'ma',id:'masun2',type:'slot',lbl:'MA5: Sun 2',c:'#ffd54f',v:['maSun2H','maSun2M','maESun2H','maESun2M','enMaSun2']},
-
   {t:'ms',id:'mss1',type:'slot',lbl:'MS1: Morning 1 (Everyday)',c:'#dce775',v:['msS1H','msS1M','msE1H','msE1M','enMsS1']},
   {t:'ms',id:'mss6',type:'slot',lbl:'MS6: Morning 2 (Everyday)',c:'#dce775',v:['msS6H','msS6M','msE6H','msE6M','enMsS6']},
   {t:'ms',id:'mss2',type:'slot',lbl:'MS2: Mon-Sat 1',c:'#dce775',v:['msS2H','msS2M','msE2H','msE2M','enMsS2']},
   {t:'ms',id:'mss3',type:'slot',lbl:'MS3: Mon-Sat 2',c:'#dce775',v:['msS3H','msS3M','msE3H','msE3M','enMsS3']},
   {t:'ms',id:'mssun',type:'slot',lbl:'MS4: Sun 1',c:'#ffd54f',v:['msSunH','msSunM','msESunH','msESunM','enMsSun']},
   {t:'ms',id:'mssun2',type:'slot',lbl:'MS5: Sun 2',c:'#ffd54f',v:['msSun2H','msSun2M','msESun2H','msESun2M','enMsSun2']},
-
   {t:'mx',id:'r4s1',type:'slot',lbl:'M1: Morning 1 (Everyday)',c:'#ff5252',v:['r4S1H','r4S1M','r4E1H','r4E1M','enR4S1']},
   {t:'mx',id:'r4s5',type:'slot',lbl:'M8: Morning 2 (Everyday)',c:'#ff5252',v:['r4S5H','r4S5M','r4E5H','r4E5M','enR4S5']},
   {t:'mx',id:'r4s2',type:'slot',lbl:'M2: Mon-Sat Night',c:'#ff4081',v:['r4S2H','r4S2M','r4E2H','r4E2M','enR4S2']},
@@ -747,7 +712,6 @@ const S_CONF = [
   {t:'mx',id:'mxs1',type:'slot',lbl:'M6: Sat Eve 1',c:'#f06292',v:['mxs1H','mxs1M','mxe1H','mxe1M','enMxs1']},
   {t:'mx',id:'mxs2',type:'slot',lbl:'M7: Sat Eve 2',c:'#f06292',v:['mxs2H','mxs2M','mxe2H','mxe2M','enMxs2']},
   {t:'mx',id:'r4s3',type:'slot',lbl:'M3: Sun 5:30-8:45pm',c:'#29b6f6',v:['r4S3H','r4S3M','r4E3H','r4E3M','enR4S3']},
-
   {t:'mx2',id:'mx2s1',type:'slot',lbl:'MX2-1: Morning 1 (Everyday)',c:'#ff5252',v:['mx2S1H','mx2S1M','mx2E1H','mx2E1M','enMx2S1']},
   {t:'mx2',id:'mx2s8',type:'slot',lbl:'MX2-8: Morning 2 (Everyday)',c:'#ff5252',v:['mx2S8H','mx2S8M','mx2E8H','mx2E8M','enMx2S8']},
   {t:'mx2',id:'mx2s2',type:'slot',lbl:'MX2-2: Mon-Sat Night',c:'#ff4081',v:['mx2S2H','mx2S2M','mx2E2H','mx2E2M','enMx2S2']},
@@ -756,7 +720,6 @@ const S_CONF = [
   {t:'mx2',id:'mx2s6',type:'slot',lbl:'MX2-6: Sat Eve 1',c:'#f06292',v:['mx2S6H','mx2S6M','mx2E6H','mx2E6M','enMx2S6']},
   {t:'mx2',id:'mx2s7',type:'slot',lbl:'MX2-7: Sat Eve 2',c:'#f06292',v:['mx2S7H','mx2S7M','mx2E7H','mx2E7M','enMx2S7']},
   {t:'mx2',id:'mx2s3',type:'slot',lbl:'MX2-3: Sun 5:30-8:45pm',c:'#29b6f6',v:['mx2S3H','mx2S3M','mx2E3H','mx2E3M','enMx2S3']},
-
   {t:'sp',id:'spks1',type:'slot',lbl:'SPK1: Morn 1 (Everyday)',c:'#26a69a',v:['spkS1H','spkS1M','spkE1H','spkE1M','enSpkS1']},
   {t:'sp',id:'spks7',type:'slot',lbl:'SPK9: Morn 2 (Everyday)',c:'#26a69a',v:['spkS7H','spkS7M','spkE7H','spkE7M','enSpkS7']},
   {t:'sp',id:'spks2',type:'slot',lbl:'SPK2: Mon-Sat Nt',c:'#26a69a',v:['spkS2H','spkS2M','spkE2H','spkE2M','enSpkS2']},
@@ -766,7 +729,6 @@ const S_CONF = [
   {t:'sp',id:'ss1',type:'slot',lbl:'SPK7: Sat Eve 1',c:'#26c6da',v:['ss1H','ss1M','se1H','se1M','enSs1']},
   {t:'sp',id:'ss2',type:'slot',lbl:'SPK8: Sat Eve 2',c:'#26c6da',v:['ss2H','ss2M','se2H','se2M','enSs2']},
   {t:'sp',id:'spks3',type:'slot',lbl:'SPK3: Sun Eve',c:'#29b6f6',v:['spkS3H','spkS3M','spkE3H','spkE3M','enSpkS3']},
-
   {t:'lk',id:'bl1',type:'slot',lbl:'L1: Everyday',c:'#ff5252',v:['bl1SH','bl1SM','bl1EH','bl1EM','enBl1']},
   {t:'lk',id:'bl2',type:'slot',lbl:'L2: Everyday',c:'#ff5252',v:['bl2SH','bl2SM','bl2EH','bl2EM','enBl2']},
   {t:'lk',id:'bl3',type:'slot',lbl:'L3: Everyday',c:'#ff5252',v:['bl3SH','bl3SM','bl3EH','bl3EM','enBl3']},
@@ -777,6 +739,46 @@ const S_CONF = [
   {t:'lk',id:'bl8',type:'slot',lbl:'L8: Sunday',c:'#29b6f6',v:['bl8SH','bl8SM','bl8EH','bl8EM','enBl8']}
 ];
 
+const EL = {};
+const $ = id => EL[id] || (EL[id] = document.getElementById(id));
+
+function drawChakraCanvas() {
+  const c = $('raysCanvas');
+  if (!c) return;
+  const ctx = c.getContext('2d');
+  const sz = c.width, cx = sz / 2, cy = sz / 2, r = sz / 2 - 2;
+  ctx.clearRect(0, 0, sz, sz);
+
+  const aura = ctx.createRadialGradient(cx, cy, r * 0.56, cx, cy, r * 0.92);
+  aura.addColorStop(0, 'rgba(255,224,115,0.58)');
+  aura.addColorStop(0.55, 'rgba(255,200,72,0.20)');
+  aura.addColorStop(1, 'rgba(255,190,50,0)');
+  ctx.fillStyle = aura;
+  ctx.beginPath(); ctx.arc(cx, cy, r * 0.92, 0, Math.PI * 2); ctx.fill();
+
+  const layers = [
+    { half: 0.175, c0: 'rgba(255,216,104,0.22)', c1: 'rgba(255,216,104,0.08)' },
+    { half: 0.105, c0: 'rgba(255,232,148,0.46)', c1: 'rgba(255,220,115,0.16)' },
+    { half: 0.048, c0: 'rgba(255,248,212,0.88)', c1: 'rgba(255,236,160,0.32)' }
+  ];
+  for (let i = 0; i < 12; i++) {
+    const a = (i * Math.PI) / 6;
+    for (let j = 0; j < layers.length; j++) {
+      const L = layers[j];
+      const g = ctx.createRadialGradient(cx, cy, r * 0.54, cx, cy, r);
+      g.addColorStop(0, L.c0);
+      g.addColorStop(0.45, L.c1);
+      g.addColorStop(1, 'rgba(255,216,104,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.arc(cx, cy, r, a - L.half, a + L.half);
+      ctx.closePath();
+      ctx.fill();
+    }
+  }
+}
+
 const SVG_UNMUTE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" fill-opacity="0.22"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`;
 const SVG_MUTE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" fill-opacity="0.28"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`;
 
@@ -784,132 +786,234 @@ let lastMuteUI = null;
 function updateMuteIcon(isMuted) {
   if (lastMuteUI === isMuted) return;
   lastMuteUI = isMuted;
-  const b = document.getElementById('btnMute');
+  const b = $('btnMute');
   if (b) b.innerHTML = isMuted ? SVG_MUTE : SVG_UNMUTE;
 }
 
 let db, cmdRef, statusRef, setRef;
-let fbConnected = false;    
-let localConnected = false; 
-let curTrack = 1;
-let isF4Playing = false;
-let isSending = false;
-let lastStatusTime = 0;
-let localPollTimer = null;
-let localIP = LOCAL_IP;
-let pendingSeq=null,pendingAt=0,lastSeq=-1;
-let lastHiTrk = -1;
-const TG={toggle_amp:['devAmp','AMP: '],toggle_mini:['devMini','MINI: '],toggle_minispk:['devMiniSpk','M-SPK: '],toggle_mixer:['devMixer','MIXER: '],toggle_mix2:['devMix2','MIX2: '],toggle_spk:['devSpk','SPK: '],repeat_toggle:['btnRep','REPEAT '],shuffle_start:['btnShuf','SHUFFLE '],toggle_mute:['btnMute','MUTE ']};
+let fbAppInited = false, fbAuthed = false, fbListenersAttached = false;
+let fbConnected = false, localConnected = false, localPolling = false;
+let curTrack = 1, isF4Playing = false, isSending = false;
+let lastStatusTime = 0, localPollTimer = null, localIP = LOCAL_IP;
+let pendingSeq = null, pendingAt = 0, lastSeq = -1, lastCmdTs = 0;
+let lastHiTrk = -1, settBuilt = false, tracksBuilt = false, lastSettingsData = null;
+let lastStatusTxt = '', lastTrkTxt = '', lastVolTxt = '', lastPmMode = '', lastClockTxt = '';
+
+const TG={toggle_amp:['devAmp','AMP: '],toggle_mini:['devMini','MINI: '],toggle_minispk:['devMiniSpk','M-SPK: '],toggle_mixer:['devMixer','MIXER: '],toggle_mix2:['devMix2','UPS: '],toggle_spk:['devSpk','SPK: '],repeat_toggle:['btnRep','REPEAT '],shuffle_start:['btnShuf','SHUFFLE '],toggle_mute:['btnMute','MUTE ']};
 const FIXED={stop:'STOPPED',warning_bell:'BELL RINGING',play_mangla:'Play: Mangla',play:'PLAYING',play_arti:'Play: Today Arti',play_godi:'Play: Today Godi',play_dhun1:'Play: Dhun M',play_dhun2:'Play: Dhun E',f4_n:'NEXT TRACK',f4_p:'PREV TRACK',toggle_utsav:'SWITCHING MODE...',restart_esp:'RESTARTING...'};
 
+function nextTs() {
+  const now = Date.now();
+  lastCmdTs = now > lastCmdTs ? now : lastCmdTs + 1;
+  return lastCmdTs;
+}
 function predictMsg(a){
-  if (TG[a]) { const on=document.getElementById(TG[a][0]).classList.contains('act'); return TG[a][1]+(on?'ON':'OFF'); }
+  if (TG[a]) { const on=$(TG[a][0]).classList.contains('act'); return TG[a][1]+(on?'ON':'OFF'); }
   if (a==='vol_u'||a==='vol_d') {
-    const vb=document.getElementById('volNum'); let v=parseInt(vb.innerText); if (isNaN(v)) return 'VOLUME';
-    v=Math.max(0,Math.min(30,v+(a==='vol_u'?1:-1))); vb.innerText=v; return 'Volume: '+v;
+    const vb=$('volNum'); let v=parseInt(vb.textContent); if (isNaN(v)) return 'VOLUME';
+    v=Math.max(0,Math.min(30,v+(a==='vol_u'?1:-1))); vb.textContent=v; lastVolTxt=String(v); return 'Volume: '+v;
   }
   return FIXED[a]||a.toUpperCase();
 }
 function showPending(a){
   pendingSeq=lastSeq; pendingAt=Date.now();
-  const m=document.getElementById('statusMsg'); m.style.color='#00f59b'; m.style.textShadow='none';
-  m.innerText=predictMsg(a);
+  const m=$('statusMsg');
+  const txt=predictMsg(a);
+  m.style.color='#00f59b'; m.style.borderLeftColor='#00f59b';
+  m.textContent=txt; lastStatusTxt=txt;
 }
 function gate(d){
   if (d.seq!==undefined) {
     if (pendingSeq!==null) {
       if (d.seq!==pendingSeq) pendingSeq=null;
-      else if (Date.now()-pendingAt>4000) { pendingSeq=null; toast("⚠ કમાન્ડ પહોંચ્યો નહીં - ફરી દબાવો"); }
+      else if (Date.now()-pendingAt>3500) { pendingSeq=null; toast("⚠ કમાન્ડ પહોંચ્યો નહીં - ફરી દબાવો"); }
       else return false;
     }
     lastSeq=d.seq;
-  } else if (pendingSeq!==null) { if (Date.now()-pendingAt>700) pendingSeq=null; else return false; }
+  } else if (pendingSeq!==null) { if (Date.now()-pendingAt>600) pendingSeq=null; else return false; }
   return true;
 }
 
-let curModeStr = '';
+let curModeStr = '', lastAutoTimeSync = 0;
+function syncModuleTime(mode) {
+  if (Date.now() - lastAutoTimeSync < 15000) return;
+  lastAutoTimeSync = Date.now();
+  if (mode === 'local') {
+    const n = new Date();
+    fetch(`http://${localIP}/timesync?y=${n.getFullYear()}&mo=${n.getMonth()+1}&d=${n.getDate()}&h=${n.getHours()}&m=${n.getMinutes()}&s=${n.getSeconds()}`, {signal: AbortSignal.timeout(2000)}).catch(()=>{});
+  } else if (mode === 'online') {
+    setTimeout(() => {
+      if (pendingSeq !== null || !cmdRef || !fbConnected) return;
+      const n = new Date();
+      cmdRef.set({
+        action: 'timesync',
+        y: n.getFullYear(),
+        mo: n.getMonth() + 1,
+        d: n.getDate(),
+        h: n.getHours(),
+        m: n.getMinutes(),
+        s: n.getSeconds(),
+        timestamp: nextTs()
+      }).catch(()=>{});
+    }, 300);
+  }
+}
+
 function setMode(mode) {
   if (curModeStr === mode) return;
   curModeStr = mode;
-  const lbl = document.getElementById('modeLabel');
-  const mip = document.getElementById('modeIP');
-  const badge = document.getElementById('netBadge');
+  const lbl = $('modeLabel'), mip = $('modeIP'), badge = $('netBadge');
   if (mode === 'online') {
-    lbl.className = 'mode-online'; lbl.innerText = '🟢 ONLINE (Firebase Cloud)';
-    badge.className = 'badge'; badge.innerText = 'ONLINE';
-    mip.innerText = 'Internet Connected';
+    lbl.className = 'mode-online'; lbl.textContent = '🟢 ONLINE (Firebase Cloud)';
+    badge.className = 'badge'; badge.textContent = 'ONLINE';
+    mip.textContent = 'Internet Connected';
+    syncModuleTime('online');
   } else if (mode === 'local') {
-    lbl.className = 'mode-local'; lbl.innerText = '🟡 LOCAL (ESP32 Direct)';
-    badge.className = 'badge local'; badge.innerText = 'LOCAL';
-    mip.innerText = localIP;
+    lbl.className = 'mode-local'; lbl.textContent = '🟡 LOCAL (ESP32 Direct)';
+    badge.className = 'badge local'; badge.textContent = 'LOCAL';
+    mip.textContent = localIP;
+    syncModuleTime('local');
   } else {
-    lbl.className = 'mode-off'; lbl.innerText = '🔴 OFFLINE';
-    badge.className = 'badge offline'; badge.innerText = 'OFFLINE';
-    mip.innerText = '--';
+    lbl.className = 'mode-off'; lbl.textContent = '🔴 OFFLINE';
+    badge.className = 'badge offline'; badge.textContent = 'OFFLINE';
+    mip.textContent = '--';
   }
 }
-function initFB() {
-  try {
-    firebase.initializeApp(FB_CONFIG);
-    db = firebase.database();
-    cmdRef  = db.ref("/smaran_v1/command");
-    statusRef = db.ref("/smaran_v1/status");
-    setRef  = db.ref("/smaran_v1/settings");
-    firebase.auth().signInAnonymously().then(() => {
-      fbConnected = true;
-      listenStatus();
-      loadSettingsFromCloud();
-    }).catch(() => { fbConnected = false; });
-  } catch(e) { fbConnected = false; }
-}
 
-function listenStatus() {
+function attachFBListeners() {
+  if (fbListenersAttached || !statusRef || !setRef) return;
+  fbListenersAttached = true;
+  db.ref(".info/connected").on("value", snap => {
+    fbConnected = (snap.val() === true);
+    if (fbConnected && !localConnected && lastStatusTime > 0) setMode('online');
+    else if (!fbConnected && !localConnected) setMode('offline');
+  });
   statusRef.on("value", snap => {
     if (!snap.exists()) return;
     const d = snap.val();
     lastStatusTime = Date.now();
-    setMode('online');
+    fbConnected = true;
+    if (!localConnected) setMode('online');
     updateUI(d);
+  });
+  setRef.on("value", snap => {
+    if (!snap.exists()) return;
+    lastSettingsData = snap.val();
+    applyUtsavHeader(lastSettingsData);
+    if (settBuilt) applySettingsObj(lastSettingsData);
   });
 }
 
-function startLocalPoll() {
-  if (localPollTimer) return; 
-  localPollTimer = setInterval(async () => {
-    if (fbConnected && (Date.now() - lastStatusTime < 3000)) return;
-    try {
-      const res = await fetch(`http://${localIP}/status`, {signal: AbortSignal.timeout(1500)});
-      if (!res.ok) throw new Error('bad');
-      const d = await res.json();
-      lastStatusTime = Date.now();
-      localConnected = true;
-      setMode('local');
-      updateUI(d);
-    } catch(e) {
-      localConnected = false;
-      if (!(fbConnected && Date.now() - lastStatusTime < 5000)) {
-        setMode('offline');
-      }
+function initFB() {
+  if (typeof firebase === 'undefined') return;
+  try {
+    if (!fbAppInited) {
+      firebase.initializeApp(FB_CONFIG);
+      db = firebase.database();
+      cmdRef    = db.ref("/smaran_v1/command");
+      statusRef = db.ref("/smaran_v1/status");
+      setRef    = db.ref("/smaran_v1/settings");
+      fbAppInited = true;
+      firebase.auth().onAuthStateChanged(user => {
+        if (user) {
+          fbAuthed = true;
+          attachFBListeners();
+        } else {
+          firebase.auth().signInAnonymously().catch(() => {});
+        }
+      });
+    } else if (!fbAuthed) {
+      firebase.auth().signInAnonymously().catch(() => {});
     }
-  }, 1000);
+  } catch(e) { fbConnected = false; }
+}
+
+function loadScript(src, fallback, cb) {
+  const s = document.createElement('script');
+  s.src = src;
+  s.onload = cb;
+  s.onerror = () => {
+    if (fallback) {
+      const f = document.createElement('script');
+      f.src = fallback;
+      f.onload = cb;
+      f.onerror = cb;
+      document.head.appendChild(f);
+    } else cb();
+  };
+  document.head.appendChild(s);
+}
+
+function bootFirebase() {
+  const cdn = "https://www.gstatic.com/firebasejs/9.23.0/";
+  const p = IS_APP ? "./" : cdn;
+  const fb = IS_APP ? cdn : null;
+  loadScript(p + "firebase-app-compat.js", fb ? fb + "firebase-app-compat.js" : null, () => {
+    loadScript(p + "firebase-auth-compat.js", fb ? fb + "firebase-auth-compat.js" : null, () => {
+      loadScript(p + "firebase-database-compat.js", fb ? fb + "firebase-database-compat.js" : null, () => {
+        initFB();
+      });
+    });
+  });
+}
+
+async function pollLocalOnce() {
+  if (localPolling || document.hidden) return;
+  if (fbConnected && !localConnected && (Date.now() - lastStatusTime < 8000)) return;
+  localPolling = true;
+  try {
+    const res = await fetch(`http://${localIP}/status`, {cache:'no-store', signal: AbortSignal.timeout(1000)});
+    if (!res.ok) throw new Error('bad');
+    const d = await res.json();
+    lastStatusTime = Date.now();
+    localConnected = true;
+    setMode('local');
+    updateUI(d);
+  } catch(e) {
+    localConnected = false;
+    if (fbConnected && (Date.now() - lastStatusTime < 8000)) {
+      setMode('online');
+    } else if (!fbConnected) {
+      setMode('offline');
+    }
+  } finally {
+    localPolling = false;
+  }
+}
+
+function startLocalPoll() {
+  if (localPollTimer) return;
+  pollLocalOnce();
+  localPollTimer = setInterval(pollLocalOnce, 1000);
+  setInterval(() => { if (!fbAuthed && !document.hidden) initFB(); }, 5000);
 }
 
 function updateUI(d) {
   if (!gate(d)) return;
   if (d.statusMsg !== undefined) {
     let txt = d.statusMsg;
-    const pm = document.getElementById("playModeBadge");
-    if (txt.includes("MANUAL | ")) { pm.style.display="inline-block"; pm.innerText="MANUAL"; pm.style.background="linear-gradient(135deg,#ff3d57,#c62828)"; txt=txt.replace("MANUAL | ",""); }
-    else if (txt.includes("AUTO | ")) { pm.style.display="inline-block"; pm.innerText="AUTO"; pm.style.background="linear-gradient(135deg,#00c853,#009624)"; txt=txt.replace("AUTO | ",""); }
-    else { pm.style.display="none"; }
-    
-    const msgBox = document.getElementById("statusMsg");
-    const isWarn = txt.includes("WARNING");
-    msgBox.style.color = isWarn ? "#ff4d6d" : "#00f59b";
-    msgBox.style.borderLeftColor = isWarn ? "#ff4d6d" : "#00f59b";
-    msgBox.innerText = txt;
-    
-    const p = d.playing || false;
+    let mode = 'NONE';
+    if (txt.includes("MANUAL | ")) { mode = 'MANUAL'; txt = txt.replace("MANUAL | ",""); }
+    else if (txt.includes("AUTO | ")) { mode = 'AUTO'; txt = txt.replace("AUTO | ",""); }
+
+    if (lastPmMode !== mode) {
+      lastPmMode = mode;
+      const pm = $('playModeBadge');
+      if (mode === 'MANUAL') { pm.style.display="inline-block"; pm.textContent="MANUAL"; pm.style.background="linear-gradient(135deg,#ff3d57,#c62828)"; }
+      else if (mode === 'AUTO') { pm.style.display="inline-block"; pm.textContent="AUTO"; pm.style.background="linear-gradient(135deg,#00c853,#009624)"; }
+      else { pm.style.display="none"; }
+    }
+
+    if (lastStatusTxt !== txt) {
+      lastStatusTxt = txt;
+      const msgBox = $('statusMsg');
+      const isWarn = txt.includes("WARNING");
+      msgBox.style.color = isWarn ? "#ff4d6d" : "#00f59b";
+      msgBox.style.borderLeftColor = isWarn ? "#ff4d6d" : "#00f59b";
+      msgBox.textContent = txt;
+    }
+
+    const p = !!d.playing;
     const tn = (d.trackName !== undefined) ? d.trackName : txt;
     const isF4 = p && (d.fld !== undefined ? d.fld == 4 : (!tn.includes('Mangla') && !tn.includes('ARTI') && !tn.includes('GODI') && !tn.includes('F3T')));
     isF4Playing = isF4;
@@ -917,31 +1021,22 @@ function updateUI(d) {
     if (d.f4track !== undefined) {
       curTrack = parseInt(d.f4track);
     } else {
-      let cleanTn = tn.trim();
-      let idx = TRACKS.indexOf(cleanTn);
-      if (idx !== -1) {
-        curTrack = idx + 1;
-      } else {
+      let idx = TRACKS.indexOf(tn.trim());
+      if (idx !== -1) curTrack = idx + 1;
+      else {
         for (let i = 0; i < TRACKS.length; i++) {
-          if (txt.includes(TRACKS[i])) {
-            curTrack = i + 1;
-            break;
-          }
+          if (txt.includes(TRACKS[i])) { curTrack = i + 1; break; }
         }
       }
     }
 
-    const trkBox = document.getElementById("trackName");
-    if (p) { 
-       trkBox.innerText = txt; 
-       trkBox.classList.add('act'); 
-    } else { 
-       trkBox.innerText = TRACKS[curTrack-1] || "-"; 
-       trkBox.classList.remove('act'); 
-    }
+    const newTrk = p ? txt : (TRACKS[curTrack-1] || "-");
+    const trkBox = $('trackName');
+    if (lastTrkTxt !== newTrk) { lastTrkTxt = newTrk; trkBox.textContent = newTrk; }
+    trkBox.classList.toggle('act', p);
 
-    highlightActiveTrack(isF4 ? curTrack : 0);
-    
+    if (tracksBuilt) highlightActiveTrack(isF4 ? curTrack : 0);
+
     setDevState("bMan",   p && tn.includes('Mangla'));
     setDevState("bArt",   p && tn.includes('F1T9'));
     setDevState("bTodA",  p && tn.includes('ARTI') && !tn.includes('F1T9'));
@@ -951,77 +1046,94 @@ function updateUI(d) {
     setDevState("bDir",   isF4);
     setDevState("btnStop",!p);
   }
-  
-  if (d.volume !== undefined) document.getElementById("volNum").innerText = d.volume;
-  
+
+  if (d.volume !== undefined) {
+    const vs = String(d.volume);
+    if (lastVolTxt !== vs) { lastVolTxt = vs; $('volNum').textContent = vs; }
+  }
+
   setDevState("btnRep",    d.isRepeat);
   setDevState("btnShuf",   d.isShuffle);
   setDevState("devAmp",    d.ampPower);
   setDevState("devMini",   d.maPower);
   setDevState("devMiniSpk",d.msPower);
   setDevState("devMixer",  d.r4Power);
-  setDevState("devMix2",   d.mx2Power); 
+  setDevState("devMix2",   d.mx2Power);
   setDevState("devSpk",    d.spkPower);
   setDevState("btnMute",   d.isMute);
   updateMuteIcon(!!d.isMute);
+  if (d.utsavMode !== undefined) applyUtsavHeader(d);
+}
 
-  if (d.utsavMode !== undefined) {
-    const ub = document.getElementById('bUtsav');
-    const tit = document.getElementById('set-title');
-    if (d.utsavMode == 1 || d.utsavMode === true) {
-      if(ub) ub.classList.add('act');
-      if(tit) { tit.innerText='🎉 UTSAV MODE SETTINGS'; tit.style.color='#ea80fc'; }
-    } else {
-      if(ub) ub.classList.remove('act');
-      if(tit) { tit.innerText='⚙️ REGULAR MODE SETTINGS'; tit.style.color='#ffb74d'; }
-    }
+function applyUtsavHeader(d) {
+  if (d.utsavMode === undefined) return;
+  const on = (d.utsavMode == 1 || d.utsavMode === true);
+  setDevState('bUtsav', on);
+  const tit = $('set-title');
+  if (tit) {
+    tit.textContent = on ? '🎉 UTSAV MODE SETTINGS' : '⚙️ REGULAR MODE SETTINGS';
+    tit.style.color = on ? '#ea80fc' : '#ffb74d';
   }
 }
 
 function cmd(a, f, t) {
-  if (a==='sync_settings') { if (fbConnected && cmdRef) cmdRef.set({action:a, folder:0, track:0, timestamp:Date.now()}); return; }
+  if (a==='sync_settings') { if (fbConnected && cmdRef) cmdRef.set({action:a, folder:0, track:0, timestamp:nextTs()}); return; }
   if (isSending) return;
   isSending = true;
-  setTimeout(() => { isSending = false; }, 60);
-  
-  if(a==='toggle_amp')     document.getElementById('devAmp').classList.toggle('act');
-  if(a==='toggle_mini')    document.getElementById('devMini').classList.toggle('act');
-  if(a==='toggle_minispk') document.getElementById('devMiniSpk').classList.toggle('act');
-  if(a==='toggle_mixer')   document.getElementById('devMixer').classList.toggle('act');
-  if(a==='toggle_mix2')    document.getElementById('devMix2').classList.toggle('act'); 
-  if(a==='toggle_spk')     document.getElementById('devSpk').classList.toggle('act');
-  if(a==='repeat_toggle')  document.getElementById('btnRep').classList.toggle('act');
-  if(a==='shuffle_start')  document.getElementById('btnShuf').classList.toggle('act');
-  if(a==='toggle_mute')    { const mb=document.getElementById('btnMute'); mb.classList.toggle('act'); updateMuteIcon(mb.classList.contains('act')); }
-  if(a==='toggle_utsav')   document.getElementById('bUtsav').classList.toggle('act');
-  if(a==='restart_esp')    document.getElementById('bUtsav').classList.remove('act'); 
-  if(a==='f4_n') { curTrack = (curTrack % TRACKS.length) + 1; isF4Playing = true; highlightActiveTrack(curTrack); }
-  if(a==='f4_p') { curTrack = (curTrack - 2 + TRACKS.length) % TRACKS.length + 1; isF4Playing = true; highlightActiveTrack(curTrack); }
-  if(a==='stop') { isF4Playing = false; highlightActiveTrack(0); }
+  setTimeout(() => { isSending = false; }, 35);
+
+  if(a==='toggle_amp')     $('devAmp').classList.toggle('act');
+  if(a==='toggle_mini')    $('devMini').classList.toggle('act');
+  if(a==='toggle_minispk') $('devMiniSpk').classList.toggle('act');
+  if(a==='toggle_mixer')   $('devMixer').classList.toggle('act');
+  if(a==='toggle_mix2')    $('devMix2').classList.toggle('act');
+  if(a==='toggle_spk')     $('devSpk').classList.toggle('act');
+  if(a==='repeat_toggle')  $('btnRep').classList.toggle('act');
+  if(a==='shuffle_start')  $('btnShuf').classList.toggle('act');
+  if(a==='toggle_mute')    { const mb=$('btnMute'); mb.classList.toggle('act'); updateMuteIcon(mb.classList.contains('act')); }
+  if(a==='toggle_utsav')   $('bUtsav').classList.toggle('act');
+  if(a==='restart_esp')    $('bUtsav').classList.remove('act');
+  if(a==='f4_n') { curTrack = (curTrack % TRACKS.length) + 1; isF4Playing = true; if (tracksBuilt) highlightActiveTrack(curTrack); }
+  if(a==='f4_p') { curTrack = (curTrack - 2 + TRACKS.length) % TRACKS.length + 1; isF4Playing = true; if (tracksBuilt) highlightActiveTrack(curTrack); }
+  if(a==='stop') { isF4Playing = false; if (tracksBuilt) highlightActiveTrack(0); }
   showPending(a);
 
-  const viaFB = () => {
-    if (fbConnected && cmdRef) cmdRef.set({action:a, folder:Number(f)||0, track:Number(t)||0, timestamp:Date.now()});
-    else { pendingSeq=null; toast("❌ કનેક્શન નથી"); }
+  const viaFB = (silent) => {
+    if (cmdRef && (fbConnected || fbAuthed)) {
+      cmdRef.set({action:a, folder:Number(f)||0, track:Number(t)||0, timestamp:nextTs()}).catch(() => {
+        if (!silent) { pendingSeq=null; toast("❌ કનેક્શન નથી"); }
+      });
+      return true;
+    }
+    if (!silent) { pendingSeq=null; toast("❌ કનેક્શન નથી"); }
+    return false;
   };
-  
-  if (localConnected || !fbConnected) {
+
+  if (localConnected) {
     let url = `http://${localIP}/control?action=${a}&_t=${Date.now()}`;
     if (f) url += `&f=${f}`;
     if (t) url += `&t=${t}`;
-    fetch(url, {signal: AbortSignal.timeout(2500)}).catch(e => {
-      localConnected = false;
-      if (e && e.name === 'TimeoutError') return;
-      viaFB();
-    });
-  } else viaFB();
+    fetch(url, {signal: AbortSignal.timeout(1400)})
+      .then(() => { setTimeout(pollLocalOnce, 80); setTimeout(pollLocalOnce, 280); })
+      .catch(() => { localConnected = false; viaFB(false); });
+  } else if (fbConnected) {
+    viaFB(false);
+  } else {
+    let fbSent = viaFB(true);
+    let url = `http://${localIP}/control?action=${a}&_t=${Date.now()}`;
+    if (f) url += `&f=${f}`;
+    if (t) url += `&t=${t}`;
+    fetch(url, {signal: AbortSignal.timeout(1200)})
+      .then(() => { localConnected = true; setMode('local'); setTimeout(pollLocalOnce, 80); })
+      .catch(() => { if (!fbSent) { pendingSeq=null; toast("❌ કનેક્શન નથી"); } });
+  }
 }
 
 function syncSettingsToCloud() {
   const btn = document.querySelector('.sync-btn');
-  btn.innerText = "⏳ SAVING..."; btn.disabled = true;
+  btn.textContent = "⏳ SAVING..."; btn.disabled = true;
   let p = {};
-  const ub = document.getElementById('bUtsav');
+  const ub = $('bUtsav');
   p["utsavMode"] = (ub && ub.classList.contains('act')) ? 1 : 0;
   S_CONF.forEach(c => {
     const el = document.getElementById(c.id+'_en');
@@ -1030,82 +1142,69 @@ function syncSettingsToCloud() {
     p[c.v[1]] = parseInt(document.getElementById(c.id+'_s_m').value) || 0;
     if (c.type==='slot') { p[c.v[2]] = get24(c.id+'_e'); p[c.v[3]] = parseInt(document.getElementById(c.id+'_e_m').value) || 0; }
   });
+  lastSettingsData = p;
 
-  if (fbConnected && setRef) {
+  if (fbConnected && setRef && !localConnected) {
     setRef.update(p).then(() => {
       cmd("sync_settings");
-      fetch(`http://${localIP}/save_settings`, {
-        method: 'POST', headers: { 'Content-Type': 'text/plain' },
-        body: JSON.stringify(p), signal: AbortSignal.timeout(3000)
-      }).catch(()=>{});
       toast("💾 Saved! Synced to Module.");
-      setTimeout(()=>{btn.innerText="💾 SAVE & SYNC TO MODULE"; btn.disabled=false;}, 300);
-    });
+    }).catch(() => toast("❌ Save Failed"))
+      .finally(() => { btn.textContent="💾 SAVE & SYNC TO MODULE"; btn.disabled=false; });
   } else {
     fetch(`http://${localIP}/save_settings`, {
       method: 'POST', headers: { 'Content-Type': 'text/plain' },
-      body: JSON.stringify(p), signal: AbortSignal.timeout(3000)
+      body: JSON.stringify(p), signal: AbortSignal.timeout(2500)
     })
-    .then(()=>{toast("💾 Local Save Done!");})
-    .catch(()=>{toast("❌ Save Failed - Check Connection");})
-    .finally(()=>{btn.innerText="💾 SAVE & SYNC TO MODULE"; btn.disabled=false;});
+    .then(() => {
+      if (fbConnected && setRef) setRef.update(p).catch(()=>{});
+      toast("💾 Local Save Done!");
+    })
+    .catch(() => {
+      if (fbConnected && setRef) {
+        setRef.update(p).then(() => { cmd("sync_settings"); toast("💾 Cloud Save Done!"); }).catch(() => toast("❌ Save Failed"));
+      } else {
+        toast("❌ Save Failed - Check Connection");
+      }
+    })
+    .finally(() => { btn.textContent="💾 SAVE & SYNC TO MODULE"; btn.disabled=false; });
   }
-}
-function loadSettingsFromCloud() {
-  setRef.on("value", snap => {
-    if (!snap.exists()) return;
-    const d = snap.val();
-    if (d.utsavMode !== undefined) {
-      const ub = document.getElementById('bUtsav');
-      const tit = document.getElementById('set-title');
-      if (d.utsavMode == 1) { if(ub)ub.classList.add('act'); if(tit){tit.innerText='🎉 UTSAV MODE SETTINGS';tit.style.color='#ea80fc';} }
-      else { if(ub)ub.classList.remove('act'); if(tit){tit.innerText='⚙️ REGULAR MODE SETTINGS';tit.style.color='#ffb74d';} }
-    }
-    S_CONF.forEach(c => {
-      const en = document.getElementById(c.id+'_en'); if(en) en.checked = (d[c.v[c.v.length-1]] == 1);
-      if (d[c.v[0]] !== undefined) {
-        let h12 = d[c.v[0]]%12; if(h12==0) h12=12;
-        document.getElementById(c.id+'_s_h').value = h12;
-        document.getElementById(c.id+'_s_m').value = parseInt(d[c.v[1]])<10?'0'+d[c.v[1]]:d[c.v[1]];
-        document.getElementById(c.id+'_s_ap').value = d[c.v[0]]>=12?1:0;
-      }
-      if (c.type==='slot' && d[c.v[2]] !== undefined) {
-        let h12 = d[c.v[2]]%12; if(h12==0) h12=12;
-        document.getElementById(c.id+'_e_h').value = h12;
-        document.getElementById(c.id+'_e_m').value = parseInt(d[c.v[3]])<10?'0'+d[c.v[3]]:d[c.v[3]];
-        document.getElementById(c.id+'_e_ap').value = d[c.v[2]]>=12?1:0;
-      }
-    });
-  });
 }
 
 function loadSettingsFromLocal() {
-  fetch(`http://${localIP}/get_settings`, {signal: AbortSignal.timeout(2000)})
+  fetch(`http://${localIP}/get_settings`, {signal: AbortSignal.timeout(1800)})
     .then(r => r.json())
-    .then(d => {
-      const ub = document.getElementById('bUtsav');
-      const tit = document.getElementById('set-title');
-      if (d.utsavMode == 1) { if(ub)ub.classList.add('act'); if(tit){tit.innerText='🎉 UTSAV MODE SETTINGS';tit.style.color='#ea80fc';} }
-      else { if(ub)ub.classList.remove('act'); if(tit){tit.innerText='⚙️ REGULAR MODE SETTINGS';tit.style.color='#ffb74d';} }
-      S_CONF.forEach(c => {
-        const en = document.getElementById(c.id+'_en'); if(en) en.checked = (d[c.v[c.v.length-1]] == 1);
-        if (d[c.v[0]] !== undefined) {
-          let h12 = d[c.v[0]]%12; if(h12==0) h12=12;
-          document.getElementById(c.id+'_s_h').value = h12;
-          document.getElementById(c.id+'_s_m').value = parseInt(d[c.v[1]])<10?'0'+d[c.v[1]]:d[c.v[1]];
-          document.getElementById(c.id+'_s_ap').value = d[c.v[0]]>=12?1:0;
-        }
-        if (c.type==='slot' && d[c.v[2]] !== undefined) {
-          let h12 = d[c.v[2]]%12; if(h12==0) h12=12;
-          document.getElementById(c.id+'_e_h').value = h12;
-          document.getElementById(c.id+'_e_m').value = parseInt(d[c.v[3]])<10?'0'+d[c.v[3]]:d[c.v[3]];
-          document.getElementById(c.id+'_e_ap').value = d[c.v[2]]>=12?1:0;
-        }
-      });
-    }).catch(e => { });
+    .then(d => { lastSettingsData = d; applyUtsavHeader(d); if (settBuilt) applySettingsObj(d); })
+    .catch(() => {});
+}
+
+function applySettingsObj(d) {
+  applyUtsavHeader(d);
+  S_CONF.forEach(c => {
+    const en = document.getElementById(c.id+'_en'); if(en) en.checked = (d[c.v[c.v.length-1]] == 1);
+    if (d[c.v[0]] !== undefined) {
+      let h12 = d[c.v[0]]%12; if(h12==0) h12=12;
+      document.getElementById(c.id+'_s_h').value = h12;
+      document.getElementById(c.id+'_s_m').value = parseInt(d[c.v[1]])<10?'0'+d[c.v[1]]:d[c.v[1]];
+      document.getElementById(c.id+'_s_ap').value = d[c.v[0]]>=12?1:0;
+    }
+    if (c.type==='slot' && d[c.v[2]] !== undefined) {
+      let h12 = d[c.v[2]]%12; if(h12==0) h12=12;
+      document.getElementById(c.id+'_e_h').value = h12;
+      document.getElementById(c.id+'_e_m').value = parseInt(d[c.v[3]])<10?'0'+d[c.v[3]]:d[c.v[3]];
+      document.getElementById(c.id+'_e_ap').value = d[c.v[2]]>=12?1:0;
+    }
+  });
+}
+
+const MIN_OPTS = Array.from({length:60},(_,i)=>`<option value='${i<10?'0'+i:i}'>${i<10?'0'+i:i}</option>`).join('');
+const HR_OPTS = "<option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option>";
+function timeIn(id) {
+  return `<select class='tm-sel' id='${id}_h'>${HR_OPTS}</select> : <select class='tm-sel' id='${id}_m'>${MIN_OPTS}</select> <select class='tm-sel' id='${id}_ap'><option value='0'>AM</option><option value='1'>PM</option></select>`;
 }
 
 function genSettings() {
+  if (settBuilt) return;
+  settBuilt = true;
   let html = {g:'',a:'',ma:'',ms:'',mx:'',mx2:'',sp:'',lk:''};
   S_CONF.forEach(c => {
     let cd = `<div class='cd' style='border-left-color:${c.c}'><div class='hd'><span style='color:${c.c}'>${c.lbl}</span><label class='sw'><input type='checkbox' id='${c.id}_en'><span></span></label></div>`;
@@ -1113,96 +1212,100 @@ function genSettings() {
     else cd += `<div class='rw'><span>START</span><div>${timeIn(c.id+'_s')}</div></div><div class='rw'><span>STOP</span><div>${timeIn(c.id+'_e')}</div></div>`;
     html[c.t] += cd + `</div>`;
   });
-  const cont = document.getElementById('settings-container');
+  const cont = $('settings-container');
+  const frag = document.createDocumentFragment();
   ['g','a','ma','ms','mx','mx2','sp','lk'].forEach(t => {
     let div = document.createElement('div');
     div.className = `set-cont ${t==='g'?'act':''}`;
-    div.id = 'tc-'+t; div.innerHTML = html[t]; cont.appendChild(div);
+    div.id = 'tc-'+t; div.innerHTML = html[t]; frag.appendChild(div);
   });
-}
-
-function timeIn(id) {
-  return `<select class='tm-sel' id='${id}_h'><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select> : 
-    <select class='tm-sel' id='${id}_m'>${Array.from({length:60},(_,i)=>`<option value='${i<10?'0'+i:i}'>${i<10?'0'+i:i}</option>`).join('')}</select>
-    <select class='tm-sel' id='${id}_ap'><option value='0'>AM</option><option value='1'>PM</option></select>`;
+  cont.appendChild(frag);
+  if (lastSettingsData) applySettingsObj(lastSettingsData);
 }
 
 function loadCustomTrackList() {
-  const cont = document.getElementById("trackListContainer");
+  if (tracksBuilt) return;
+  tracksBuilt = true;
   let html = "";
-  TRACKS.forEach((t, i) => { 
-    html += `<div id="trk-${i+1}" class="t-item" onclick="selectCustomTrack(${i+1})">${i+1}. ${t}</div>`; 
-  });
-  cont.innerHTML = html;
+  TRACKS.forEach((t, i) => { html += `<div id="trk-${i+1}" class="t-item" onclick="selectCustomTrack(${i+1})">${i+1}. ${t}</div>`; });
+  $('trackListContainer').innerHTML = html;
 }
 
-function openTrackModal() { 
-  document.getElementById('trackModal').style.display = 'flex'; 
+function openTrackModal() {
+  loadCustomTrackList();
+  $('trackModal').style.display = 'flex';
   highlightActiveTrack(isF4Playing ? curTrack : 0);
   let act = document.getElementById('trk-' + curTrack);
-  if (act && isF4Playing) {
-    setTimeout(() => act.scrollIntoView({block: 'center', behavior: 'smooth'}), 50);
-  }
+  if (act && isF4Playing) setTimeout(() => act.scrollIntoView({block: 'center', behavior: 'smooth'}), 40);
 }
-function closeTrackModal() { 
-  document.getElementById('trackModal').style.display = 'none'; 
-}
-function selectCustomTrack(idx) { 
-  curTrack = idx;
-  isF4Playing = true;
-  highlightActiveTrack(curTrack);
-  const trkBox = document.getElementById("trackName");
-  if (trkBox) { trkBox.innerText = TRACKS[curTrack-1]; trkBox.classList.add('act'); }
-  cmd('play', 4, idx); 
-  closeTrackModal(); 
+function closeTrackModal() { $('trackModal').style.display = 'none'; }
+function selectCustomTrack(idx) {
+  curTrack = idx; isF4Playing = true; highlightActiveTrack(curTrack);
+  const trkBox = $('trackName');
+  if (trkBox) { trkBox.textContent = TRACKS[curTrack-1]; lastTrkTxt = TRACKS[curTrack-1]; trkBox.classList.add('act'); }
+  cmd('play', 4, idx); closeTrackModal();
 }
 function highlightActiveTrack(idx) {
   if (lastHiTrk === idx) return;
-  if (lastHiTrk > 0) {
-    let oldEl = document.getElementById('trk-' + lastHiTrk);
-    if (oldEl) oldEl.classList.remove('active-track');
-  }
-  if (idx > 0) {
-    let act = document.getElementById('trk-' + idx);
-    if (act) act.classList.add('active-track');
-  }
+  if (lastHiTrk > 0) { let oldEl = document.getElementById('trk-' + lastHiTrk); if (oldEl) oldEl.classList.remove('active-track'); }
+  if (idx > 0) { let act = document.getElementById('trk-' + idx); if (act) act.classList.add('active-track'); }
   lastHiTrk = idx;
 }
-function setDevState(id, s) { const e=document.getElementById(id); if(e) e.classList.toggle("act", !!s); }
-function toast(m) { const t=document.getElementById("toast"); t.innerText=m; t.className="toast-show"; setTimeout(()=>t.className="",2500); }
-function switchView(v) { document.getElementById('view-dash').style.display=v==='dash'?'block':'none'; document.getElementById('view-sett').style.display=v==='sett'?'block':'none'; document.getElementById('tab-dash').classList.toggle('act',v==='dash'); document.getElementById('tab-sett').classList.toggle('act',v==='sett'); if(v==='sett' && !fbConnected) loadSettingsFromLocal(); }
-function openSetTab(id, b) { document.querySelectorAll('.set-cont').forEach(e=>e.classList.remove('act')); document.querySelectorAll('.set-tb').forEach(e=>e.classList.remove('act')); document.getElementById('tc-'+id).classList.add('act'); b.classList.add('act'); }
+function setDevState(id, s) { const e = $(id); if (e) e.classList.toggle("act", !!s); }
+function toast(m) { const t = $('toast'); t.textContent = m; t.className = "toast-show"; setTimeout(() => t.className = "", 2500); }
+function switchView(v) {
+  $('view-dash').style.display = v==='dash' ? 'block' : 'none';
+  $('view-sett').style.display = v==='sett' ? 'block' : 'none';
+  $('tab-dash').classList.toggle('act', v==='dash');
+  $('tab-sett').classList.toggle('act', v==='sett');
+  if (v==='sett') {
+    genSettings();
+    if (localConnected || !fbConnected) loadSettingsFromLocal();
+  }
+}
+function openSetTab(id, b) {
+  document.querySelectorAll('.set-cont').forEach(e=>e.classList.remove('act'));
+  document.querySelectorAll('.set-tb').forEach(e=>e.classList.remove('act'));
+  document.getElementById('tc-'+id).classList.add('act'); b.classList.add('act');
+}
 function get24(id) { let h=parseInt(document.getElementById(id+'_h').value); let ap=parseInt(document.getElementById(id+'_ap').value); return ap==1?(h==12?12:h+12):(h==12?0:h); }
 
 function updateLocalClock() {
+  if (document.hidden) return;
   const now = new Date();
   const days = ["SUN","MON","TUE","WED","THU","FRI","SAT"];
   let h12 = now.getHours()%12||12;
   let m = now.getMinutes().toString().padStart(2,'0');
   let s = now.getSeconds().toString().padStart(2,'0');
-  document.getElementById("clock").innerText = `${days[now.getDay()]} ${h12}:${m}:${s}${now.getHours()>=12?' PM':' AM'}`;
-  if (lastStatusTime>0 && (Date.now()-lastStatusTime>5000)) {
+  const clk = `${days[now.getDay()]} ${h12}:${m}:${s}${now.getHours()>=12?' PM':' AM'}`;
+  if (lastClockTxt !== clk) { lastClockTxt = clk; $('clock').textContent = clk; }
+  if (lastStatusTime>0 && (Date.now()-lastStatusTime>8000)) {
     if (!fbConnected && !localConnected) setMode('offline');
   }
 }
-setInterval(updateLocalClock, 1000);
 
-window.onload = () => {
-  updateMuteIcon(false);
-  genSettings();
-  loadCustomTrackList(); 
-  initFB();          
-  startLocalPoll();  
-  updateLocalClock();
-};
-</script>
-<script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('sw.js?v=5').then(()=>console.log('SW Registered'));
-    });
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) {
+    updateLocalClock();
+    pollLocalOnce();
+    if (!fbAuthed) initFB();
   }
+});
+window.addEventListener('online', () => { if (!fbAuthed) initFB(); pollLocalOnce(); });
+
+// ⚡ INSTANT BOOT (ZERO WAIT FOR WINDOW.ONLOAD)
+drawChakraCanvas();
+updateMuteIcon(false);
+updateLocalClock();
+setInterval(updateLocalClock, 1000);
+startLocalPoll();
+bootFirebase();
+
+if (!IS_APP && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js?v=6').catch(()=>{});
+  });
+}
 </script>
 </body>
 </html>
-
