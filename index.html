@@ -98,6 +98,7 @@ body{
   position:relative;z-index:5;
   display:flex;align-items:center;justify-content:center;gap:6px;
   margin-bottom:5px;
+  cursor:pointer;
 }
 .hdr-txt{
   font-weight:900;font-size:17px;letter-spacing:1.6px;
@@ -135,7 +136,6 @@ body{
   padding:7px 2px 5px 6px;
 }
 
-/* 🌟 100% GPU-LOCKED ISOLATED CHAKRA LAYER (NEVER STOPS ON BUTTON TAP) 🌟 */
 .murti-wrap{
   position:relative;
   width:122px;height:122px;
@@ -394,9 +394,18 @@ body{
 
 .footer-sig{
   margin-top:6px;font-size:10px;
-  color:rgba(210,222,255,0.48);
-  font-weight:700;letter-spacing:1.2px;
+  color:rgba(210,222,255,0.5);
+  font-weight:700;letter-spacing:1.1px;
+  display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
 }
+.admin-chip{
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.14);
+  color:rgba(220,232,255,0.65);
+  font-size:9.5px;font-weight:800;letter-spacing:0.6px;
+  padding:3px 8px;border-radius:10px;cursor:pointer;
+}
+.admin-chip:active{transform:scale(0.94);background:rgba(56,232,255,0.18);color:#fff}
 
 #toast{
   visibility:hidden;
@@ -404,9 +413,9 @@ body{
   color:#fff;
   border:1px solid rgba(0,245,155,0.5);
   padding:10px 22px;position:fixed;bottom:24px;left:50%;transform:translateX(-50%);
-  border-radius:30px;z-index:1100;font-weight:700;font-size:13px;
+  border-radius:30px;z-index:2100;font-weight:700;font-size:13px;
   box-shadow:0 10px 24px rgba(0,0,0,0.65);
-  white-space:nowrap;
+  white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis;
 }
 .toast-show{visibility:visible !important;animation:fade 2.5s ease}
 @keyframes fade{0%{opacity:0;transform:translate(-50%,10px)}15%{opacity:1;transform:translate(-50%,0)}85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,8px)}}
@@ -488,12 +497,12 @@ input:checked+span:before{transform:translateX(20px);background:#fff}
 
 .modal{
   display:none;position:fixed;inset:0;
-  background:rgba(4,6,14,0.84);
-  z-index:1000;justify-content:center;align-items:center;padding:16px;
+  background:rgba(4,6,14,0.88);
+  z-index:1500;justify-content:center;align-items:center;padding:16px;
 }
 .modal-content{
   background:linear-gradient(160deg,#181f36,#0c1020);
-  width:100%;max-width:480px;max-height:84vh;
+  width:100%;max-width:480px;max-height:86vh;
   border-radius:20px;
   border:1px solid rgba(0,245,155,0.45);
   border-top:1px solid rgba(180,255,230,0.5);
@@ -503,7 +512,7 @@ input:checked+span:before{transform:translateX(20px);background:#fff}
 .modal-header{
   padding:13px 15px;
   background:#1f2742;
-  color:#8affcf;font-weight:800;font-size:15px;letter-spacing:0.8px;
+  color:#8affcf;font-weight:800;font-size:14.5px;letter-spacing:0.6px;
   display:flex;justify-content:space-between;align-items:center;
   border-bottom:1px solid rgba(255,255,255,0.1);
 }
@@ -529,6 +538,78 @@ input:checked+span:before{transform:translateX(20px);background:#fff}
   box-shadow:0 0 12px rgba(0,245,155,0.26);
 }
 
+/* 👤 NAME PROMPT & 🔐 ADMIN PANEL STYLES */
+.dlg-body{padding:16px;text-align:center}
+.dlg-sub{font-size:12.5px;color:rgba(215,228,255,0.78);margin:0 0 12px;line-height:1.45}
+.dlg-inp{
+  width:100%;padding:12px 14px;border-radius:12px;
+  background:#090e1c;color:#fff;font-size:15px;font-weight:700;
+  border:1.5px solid rgba(56,232,255,0.45);outline:none;text-align:center;
+  margin-bottom:12px;user-select:text;
+}
+.dlg-inp:focus{border-color:#00f59b;box-shadow:0 0 12px rgba(0,245,155,0.25)}
+.dlg-btn{
+  width:100%;padding:12px;border-radius:12px;border:none;cursor:pointer;
+  background:linear-gradient(135deg,#00e676,#00a854);color:#042012;
+  font-weight:900;font-size:14px;letter-spacing:0.6px;
+  box-shadow:0 6px 14px rgba(0,230,118,0.28);
+}
+.dlg-btn:active{transform:scale(0.97)}
+
+.adm-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:10px}
+.adm-stat{
+  background:#0c1224;border:1px solid rgba(255,255,255,0.1);
+  border-radius:12px;padding:8px 4px;text-align:center;
+}
+.adm-stat-n{font-size:19px;font-weight:900;line-height:1.15}
+.adm-stat-l{font-size:10px;font-weight:700;color:rgba(210,222,255,0.7);margin-top:2px}
+.adm-last{
+  background:rgba(56,232,255,0.08);border:1px solid rgba(56,232,255,0.25);
+  border-radius:11px;padding:8px 11px;margin-bottom:10px;
+  font-size:11.5px;color:#cdefff;text-align:left;line-height:1.4;
+}
+.u-card{
+  background:#141b30;border:1px solid rgba(255,255,255,0.1);
+  border-left:4px solid #546e7a;border-radius:13px;
+  padding:10px 11px;margin-bottom:8px;text-align:left;
+}
+.u-card.u-on{border-left-color:#00f59b;background:linear-gradient(155deg,#102a24,#11182c)}
+.u-card.u-blk{border-left-color:#ff4d6d;background:linear-gradient(155deg,#2c121b,#141322)}
+.u-top{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px}
+.u-name{font-size:13.5px;font-weight:800;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.u-pill{font-size:9.5px;font-weight:800;padding:2.5px 7px;border-radius:10px;flex-shrink:0}
+.u-pill.on{background:#00c853;color:#031e0d}
+.u-pill.off{background:#2d3752;color:#b8c7ea}
+.u-pill.blk{background:#ff3d57;color:#fff}
+.u-meta{font-size:11px;color:rgba(210,224,255,0.72);line-height:1.45}
+.u-acts{display:flex;gap:6px;margin-top:7px}
+.u-btn{
+  flex:1;padding:6px 8px;border-radius:9px;border:1px solid rgba(255,255,255,0.15);
+  background:#1c2540;color:#e4edff;font-size:11px;font-weight:800;cursor:pointer;
+}
+.u-btn.red{background:#471724;border-color:rgba(255,82,82,0.45);color:#ff9aa8}
+.u-btn.grn{background:#0e3d2a;border-color:rgba(0,245,155,0.45);color:#8affcf}
+.u-btn:active{transform:scale(0.95)}
+.adm-tools{
+  margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.1);
+  display:flex;flex-direction:column;gap:8px;
+}
+.adm-row{display:flex;gap:6px;align-items:center}
+.adm-row input{
+  flex:1;padding:9px 10px;border-radius:10px;background:#090e1c;color:#fff;
+  border:1px solid rgba(255,255,255,0.2);font-size:13px;font-weight:700;outline:none;user-select:text;
+}
+.adm-row button{
+  padding:9px 13px;border-radius:10px;border:none;cursor:pointer;
+  background:linear-gradient(135deg,#ffb74d,#f57c00);color:#0b0b0b;
+  font-size:11.5px;font-weight:900;white-space:nowrap;
+}
+.blk-banner{
+  display:none;background:linear-gradient(135deg,#611425,#330a13);
+  border:1px solid #ff4d6d;color:#ffb3c1;border-radius:12px;
+  padding:8px 12px;margin-bottom:8px;font-size:12px;font-weight:800;
+}
+
 @media(max-width:375px){
   .cir-btn{width:43px;height:43px;font-size:16.5px}
   .cir-btn svg{width:19px;height:19px}
@@ -550,9 +631,11 @@ input:checked+span:before{transform:translateX(20px);background:#fff}
 </div>
 
 <div class="c">
+  <div id="blkBanner" class="blk-banner">🚫 આ ફોનને એડમિન દ્વારા બ્લોક કરવામાં આવ્યો છે.</div>
+
   <div id="view-dash">
     <div class="card hero-card">
-      <div class="stat-hdr">
+      <div class="stat-hdr" onclick="handleHeaderTap()">
         <span class="hdr-ico">🙏</span>
         <svg class="hdr-flag" viewBox="0 0 24 24" aria-hidden="true">
           <defs>
@@ -643,7 +726,8 @@ input:checked+span:before{transform:translateX(20px);background:#fff}
     </div>
 
     <div class="footer-sig">
-      SARVOPARI·NITYAM·APK·EDITION·SMARAN·V4.20-12-2026
+      <span>SARVOPARI · INSTANT V5 · AUTO-UPDATE</span>
+      <button class="admin-chip" onclick="openPinModal()" title="Admin Panel">🔐 ADMIN</button>
     </div>
   </div>
 
@@ -666,6 +750,7 @@ input:checked+span:before{transform:translateX(20px);background:#fff}
 
 <div id="toast"></div>
 
+<!-- Track Modal -->
 <div id="trackModal" class="modal">
   <div class="modal-content">
     <div class="modal-header">
@@ -673,6 +758,64 @@ input:checked+span:before{transform:translateX(20px);background:#fff}
       <button class="close-btn" onclick="closeTrackModal()">✖ CLOSE</button>
     </div>
     <div class="track-list" id="trackListContainer"></div>
+  </div>
+</div>
+
+<!-- One-Time Name Registration Modal -->
+<div id="nameModal" class="modal">
+  <div class="modal-content" style="max-width:390px">
+    <div class="modal-header">
+      🙏 જય સ્વામિનારાયણ
+    </div>
+    <div class="dlg-body">
+      <p class="dlg-sub">પહેલી વાર એપ વાપરવા માટે કૃપા કરીને તમારું નામ લખો (આ ફક્ત એક જ વાર પૂછશે):</p>
+      <input id="userNameInput" class="dlg-inp" type="text" maxlength="30" placeholder="તમારું નામ લખો (દા.ત. તુષાર ભગત)" autocomplete="name" onkeydown="if(event.key==='Enter')saveUserName()">
+      <button class="dlg-btn" onclick="saveUserName()">✅ સેવ કરો અને આગળ વધો</button>
+    </div>
+  </div>
+</div>
+
+<!-- Admin PIN Modal -->
+<div id="pinModal" class="modal">
+  <div class="modal-content" style="max-width:350px">
+    <div class="modal-header">
+      🔐 ADMIN LOGIN
+      <button class="close-btn" onclick="closePinModal()">✖</button>
+    </div>
+    <div class="dlg-body">
+      <p class="dlg-sub">લાઈવ યુઝર લિસ્ટ જોવા માટે Admin PIN દાખલ કરો:</p>
+      <input id="pinInput" class="dlg-inp" type="password" inputmode="numeric" maxlength="8" placeholder="PIN દાખલ કરો" onkeydown="if(event.key==='Enter')verifyAdminPin()">
+      <button class="dlg-btn" onclick="verifyAdminPin()">🔓 ખોલો</button>
+    </div>
+  </div>
+</div>
+
+<!-- Admin Live Users Panel -->
+<div id="adminModal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      👥 ADMIN · લાઈવ અને ઈન્સ્ટોલ યુઝર્સ
+      <button class="close-btn" onclick="closeAdminModal()">✖ CLOSE</button>
+    </div>
+    <div class="track-list">
+      <div class="adm-stats">
+        <div class="adm-stat"><div id="stOnline" class="adm-stat-n" style="color:#00f59b">0</div><div class="adm-stat-l">🟢 લાઈવ</div></div>
+        <div class="adm-stat"><div id="stApk" class="adm-stat-n" style="color:#38e8ff">0</div><div class="adm-stat-l">📱 APK</div></div>
+        <div class="adm-stat"><div id="stWeb" class="adm-stat-n" style="color:#ffd54f">0</div><div class="adm-stat-l">🌐 બ્રાઉઝર</div></div>
+      </div>
+      <div id="admLastActor" class="adm-last">🎛️ છેલ્લું બટન: કોઈ માહિતી નથી</div>
+      <div id="adminUsersList"><div style="text-align:center;color:rgba(210,225,255,0.6);padding:18px;font-size:13px">⏳ લોડ થઈ રહ્યું છે...</div></div>
+      <div class="adm-tools">
+        <div class="adm-row">
+          <input id="selfNameInput" type="text" maxlength="30" placeholder="તમારું નામ બદલો">
+          <button onclick="renameSelf()">નામ બદલો</button>
+        </div>
+        <div class="adm-row">
+          <input id="newPinInput" type="password" inputmode="numeric" maxlength="8" placeholder="નવો Admin PIN (4+ અંક)">
+          <button onclick="changeAdminPin()">PIN બદલો</button>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -690,6 +833,7 @@ const FB_CONFIG = {
 const LOCAL_IP = "192.168.4.2";
 const IS_APP = (location.hostname === 'localhost' || location.protocol === 'capacitor:' || location.protocol === 'file:');
 const BOOT_AT = Date.now();
+const DEFAULT_ADMIN_PIN = "9623";
 
 const TRACKS = ["ORDA-SARADHAR","ORA AAVO-GURUJI","ORDA-KUNDAL","MAHATMAY CHINTA","SUKH CHINTA MANI","MURTI CHINTA MANI","THAL CHINTA MANI","TERE DWAR PADYO","Naval snehi nathji","Shriji daya karo","Aekalda kem rahevay","Prabhu tam vina","Tum mere swami","Kyare have dekhu","Dukhi divas ne rat","Mara nath mara nath","Aakhadiyo aklay","Dhun_Amrut swami","DHUN VED mandir","JAMO JAMO mara","CHESHTA","RAM & CHESHTA","VISHVESO·CHESHTA","CHALISA DHUN","ANNAKUT AAROGO","SARJANAM","SHREEJI CHALISA","MO SAM KOUN KUTIL","Track 29","Track 30","Track 31","Track 32","Track 33","Track 34","Track 35","Track 36","Track 37","Track 38","Track 39","Track 40"];
 
@@ -813,6 +957,303 @@ function updateMuteIcon(isMuted) {
   if (b) b.innerHTML = isMuted ? SVG_MUTE : SVG_UNMUTE;
 }
 
+/* 👤 DEVICE IDENTITY & LIVE PRESENCE */
+function getDeviceId() {
+  let id = '';
+  try { id = localStorage.getItem('sarvopari_dev_id') || ''; } catch(e){}
+  if (!id) {
+    id = 'd_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+    try { localStorage.setItem('sarvopari_dev_id', id); } catch(e){}
+  }
+  return id;
+}
+function getInstalledAt() {
+  let ts = 0;
+  try { ts = parseInt(localStorage.getItem('sarvopari_inst_at') || '0', 10); } catch(e){}
+  if (!ts) {
+    ts = Date.now();
+    try { localStorage.setItem('sarvopari_inst_at', String(ts)); } catch(e){}
+  }
+  return ts;
+}
+function getDeviceHint() {
+  const ua = navigator.userAgent || '';
+  if (/Android/i.test(ua)) {
+    const m = ua.match(/Android\s[\d.]+;\s*([^;)]+)/i);
+    if (m && m[1] && m[1].trim() && m[1].trim() !== 'K') return m[1].trim().slice(0, 22);
+    return 'Android';
+  }
+  if (/iPhone/i.test(ua)) return 'iPhone';
+  if (/iPad/i.test(ua)) return 'iPad';
+  if (/Windows/i.test(ua)) return 'Windows PC';
+  if (/Mac/i.test(ua)) return 'Mac';
+  return 'Mobile';
+}
+
+const MY_DEV_ID = getDeviceId();
+const MY_INST_AT = getInstalledAt();
+const MY_PLATFORM = IS_APP ? 'APK' : 'Browser';
+const MY_DEVICE = getDeviceHint();
+
+let myUserName = '';
+try { myUserName = (localStorage.getItem('sarvopari_user_name') || '').trim(); } catch(e){}
+let isBlockedSelf = false;
+let cloudAdminPin = DEFAULT_ADMIN_PIN;
+let usersRef = null, myUserRef = null, lastActorRef = null, pinRef = null;
+let myBlockListenerAttached = false, adminUsersListener = null, adminActorListener = null;
+
+function escHtml(s) {
+  return String(s || '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+
+function checkFirstTimeName() {
+  if (!myUserName) {
+    $('nameModal').style.display = 'flex';
+    setTimeout(() => { const inp = $('userNameInput'); if (inp) inp.focus(); }, 150);
+  }
+}
+
+function saveUserName() {
+  const inp = $('userNameInput');
+  const val = (inp ? inp.value : '').trim();
+  if (val.length < 2) {
+    toast("⚠ કૃપા કરીને ઓછામાં ઓછા ૨ અક્ષરનું નામ લખો");
+    return;
+  }
+  myUserName = val;
+  try { localStorage.setItem('sarvopari_user_name', myUserName); } catch(e){}
+  $('nameModal').style.display = 'none';
+  toast("🙏 સ્વાગત છે, " + myUserName);
+  syncPresence(true);
+}
+
+function syncPresence(isOnline) {
+  if (!fbAuthed || !myUserRef || !myUserName) return;
+  const svTs = firebase.database.ServerValue.TIMESTAMP;
+  if (isOnline && !document.hidden) {
+    myUserRef.onDisconnect().update({ online: false, lastSeen: svTs }).catch(() => {});
+    myUserRef.update({
+      name: myUserName,
+      platform: MY_PLATFORM,
+      device: MY_DEVICE,
+      online: true,
+      lastSeen: svTs,
+      installedAt: MY_INST_AT,
+      ver: 'V5'
+    }).catch(() => {});
+  } else {
+    myUserRef.update({
+      online: false,
+      lastSeen: svTs
+    }).catch(() => {});
+  }
+}
+
+function logUserAction(actionLabel) {
+  if (!fbAuthed || !myUserRef || !myUserName) return;
+  const svTs = firebase.database.ServerValue.TIMESTAMP;
+  myUserRef.update({ lastAction: actionLabel, lastActionAt: svTs, lastSeen: svTs }).catch(() => {});
+  if (lastActorRef) {
+    lastActorRef.set({
+      name: myUserName,
+      platform: MY_PLATFORM,
+      action: actionLabel,
+      at: svTs
+    }).catch(() => {});
+  }
+}
+
+function attachUserSecurity() {
+  if (!db || !fbAuthed) return;
+  usersRef = db.ref("/smaran_v1/users");
+  myUserRef = usersRef.child(MY_DEV_ID);
+  lastActorRef = db.ref("/smaran_v1/last_actor");
+  pinRef = db.ref("/smaran_v1/admin_pin");
+
+  pinRef.on("value", snap => {
+    const v = snap.val();
+    if (v !== null && v !== undefined && String(v).trim().length >= 4) {
+      cloudAdminPin = String(v).trim();
+    }
+  });
+
+  if (!myBlockListenerAttached) {
+    myBlockListenerAttached = true;
+    myUserRef.child("blocked").on("value", snap => {
+      isBlockedSelf = (snap.val() === true);
+      const b = $('blkBanner');
+      if (b) b.style.display = isBlockedSelf ? 'block' : 'none';
+    });
+  }
+  syncPresence(true);
+}
+
+/* 🔐 ADMIN PANEL CONTROLS */
+let hdrTaps = 0, hdrTapTimer = null;
+function handleHeaderTap() {
+  hdrTaps++;
+  clearTimeout(hdrTapTimer);
+  if (hdrTaps >= 3) {
+    hdrTaps = 0;
+    openPinModal();
+  } else {
+    hdrTapTimer = setTimeout(() => { hdrTaps = 0; }, 900);
+  }
+}
+
+function openPinModal() {
+  const inp = $('pinInput');
+  if (inp) inp.value = '';
+  $('pinModal').style.display = 'flex';
+  setTimeout(() => { if (inp) inp.focus(); }, 100);
+}
+function closePinModal() { $('pinModal').style.display = 'none'; }
+
+function verifyAdminPin() {
+  const entered = ($('pinInput').value || '').trim();
+  if (entered === cloudAdminPin || (entered === DEFAULT_ADMIN_PIN && cloudAdminPin === DEFAULT_ADMIN_PIN)) {
+    closePinModal();
+    openAdminModal();
+  } else {
+    toast("❌ ખોટો PIN! ફરી પ્રયત્ન કરો");
+    $('pinInput').value = '';
+  }
+}
+
+function fmtShortTime(ts) {
+  if (!ts) return '--';
+  const d = new Date(ts);
+  if (isNaN(d.getTime())) return '--';
+  const now = new Date();
+  let h = d.getHours(), ap = h >= 12 ? 'PM' : 'AM';
+  h = h % 12 || 12;
+  const m = String(d.getMinutes()).padStart(2, '0');
+  const timeStr = `${h}:${m} ${ap}`;
+  if (d.toDateString() === now.toDateString()) return `આજે ${timeStr}`;
+  const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  return `${d.getDate()} ${months[d.getMonth()]}, ${timeStr}`;
+}
+
+function openAdminModal() {
+  $('adminModal').style.display = 'flex';
+  const sn = $('selfNameInput');
+  if (sn) sn.value = myUserName;
+  const np = $('newPinInput');
+  if (np) np.value = '';
+
+  if (!fbAuthed || !usersRef) {
+    $('adminUsersList').innerHTML = '<div style="text-align:center;color:#ff8a80;padding:16px;font-size:13px">❌ ઇન્ટરનેટ કનેક્શન નથી — લાઈવ લિસ્ટ માટે ઇન્ટરનેટ ચાલુ કરો.</div>';
+    return;
+  }
+
+  if (adminActorListener && lastActorRef) lastActorRef.off("value", adminActorListener);
+  adminActorListener = snap => {
+    const a = snap.val();
+    const box = $('admLastActor');
+    if (!box) return;
+    if (!a || !a.name) {
+      box.innerHTML = '🎛️ છેલ્લું બટન: હજી કોઈ માહિતી નથી';
+    } else {
+      box.innerHTML = `🎛️ છેલ્લું બટન: <b>${escHtml(a.name)}</b> (${escHtml(a.platform || '')}) · <b>${escHtml(a.action || '')}</b> · ${fmtShortTime(a.at)}`;
+    }
+  };
+  lastActorRef.on("value", adminActorListener);
+
+  if (adminUsersListener) usersRef.off("value", adminUsersListener);
+  adminUsersListener = snap => {
+    const data = snap.val() || {};
+    const list = Object.keys(data).map(k => Object.assign({ id: k }, data[k]));
+    list.sort((a, b) => {
+      const ao = a.online ? 1 : 0, bo = b.online ? 1 : 0;
+      if (ao !== bo) return bo - ao;
+      return (b.lastSeen || 0) - (a.lastSeen || 0);
+    });
+
+    let onCnt = 0, apkCnt = 0, webCnt = 0;
+    let html = '';
+    list.forEach(u => {
+      const isOn = !!u.online;
+      const isBlk = !!u.blocked;
+      if (isOn) onCnt++;
+      if (u.platform === 'APK') apkCnt++; else webCnt++;
+      const isMe = (u.id === MY_DEV_ID);
+      const cardCls = isBlk ? 'u-card u-blk' : (isOn ? 'u-card u-on' : 'u-card');
+      const pillCls = isBlk ? 'u-pill blk' : (isOn ? 'u-pill on' : 'u-pill off');
+      const pillTxt = isBlk ? 'BLOCKED' : (isOn ? '🟢 ONLINE' : 'OFFLINE');
+      const platIcon = (u.platform === 'APK') ? '📱 APK' : '🌐 Browser';
+      const lastAct = u.lastAction ? ` · છેલ્લું: <b>${escHtml(u.lastAction)}</b>` : '';
+
+      html += `<div class="${cardCls}">
+        <div class="u-top">
+          <div class="u-name">${escHtml(u.name || 'અજાણ્યું')}${isMe ? ' (તમે)' : ''}</div>
+          <span class="${pillCls}">${pillTxt}</span>
+        </div>
+        <div class="u-meta">
+          ${platIcon} (${escHtml(u.device || 'Mobile')}) · ${isOn ? 'હમણાં લાઈવ' : 'છેલ્લે: ' + fmtShortTime(u.lastSeen)}${lastAct}
+        </div>
+        ${!isMe ? `<div class="u-acts">
+          <button class="u-btn ${isBlk ? 'grn' : 'red'}" onclick="toggleBlockUser('${escHtml(u.id)}',${isBlk ? 'false' : 'true'})">${isBlk ? '✅ Unblock' : '🚫 Block'}</button>
+          <button class="u-btn" onclick="deleteUserEntry('${escHtml(u.id)}')">🗑 લિસ્ટમાંથી કાઢો</button>
+        </div>` : ''}
+      </div>`;
+    });
+
+    $('stOnline').textContent = String(onCnt);
+    $('stApk').textContent = String(apkCnt);
+    $('stWeb').textContent = String(webCnt);
+    $('adminUsersList').innerHTML = html || '<div style="text-align:center;color:rgba(210,225,255,0.6);padding:16px;font-size:13px">હજી કોઈ યુઝર નોંધાયો નથી.</div>';
+  };
+  usersRef.on("value", adminUsersListener, () => {
+    $('adminUsersList').innerHTML = '<div style="text-align:center;color:#ff8a80;padding:16px;font-size:12.5px">⚠ Firebase Rules માં /smaran_v1/users ની પરવાનગી ચેક કરો.</div>';
+  });
+}
+
+function closeAdminModal() {
+  $('adminModal').style.display = 'none';
+  if (adminUsersListener && usersRef) { usersRef.off("value", adminUsersListener); adminUsersListener = null; }
+  if (adminActorListener && lastActorRef) { lastActorRef.off("value", adminActorListener); adminActorListener = null; }
+}
+
+function toggleBlockUser(id, blk) {
+  if (!usersRef) return;
+  usersRef.child(id).update({ blocked: !!blk })
+    .then(() => toast(blk ? "🚫 યુઝર બ્લોક થઈ ગયો" : "✅ યુઝર અનબ્લોક થઈ ગયો"))
+    .catch(() => toast("❌ એરર આવી"));
+}
+
+function deleteUserEntry(id) {
+  if (!usersRef) return;
+  usersRef.child(id).remove()
+    .then(() => toast("🗑 યુઝર લિસ્ટમાંથી હટાવી દીધો"))
+    .catch(() => toast("❌ એરર આવી"));
+}
+
+function renameSelf() {
+  const val = ($('selfNameInput').value || '').trim();
+  if (val.length < 2) { toast("⚠ સાચું નામ લખો"); return; }
+  myUserName = val;
+  try { localStorage.setItem('sarvopari_user_name', myUserName); } catch(e){}
+  syncPresence(true);
+  toast("✅ નામ અપડેટ થઈ ગયું: " + myUserName);
+}
+
+function changeAdminPin() {
+  const np = ($('newPinInput').value || '').trim();
+  if (!/^\d{4,8}$/.test(np)) {
+    toast("⚠ PIN માં ફક્ત 4 થી 8 અંક જ લખો");
+    return;
+  }
+  if (!pinRef) { toast("❌ ઇન્ટરનેટ કનેક્શન નથી"); return; }
+  pinRef.set(np)
+    .then(() => {
+      cloudAdminPin = np;
+      $('newPinInput').value = '';
+      toast("🔐 નવો Admin PIN સેવ થઈ ગયો!");
+    })
+    .catch(() => toast("❌ PIN સેવ ન થયો"));
+}
+
+/* ====== CORE MODULE ENGINE ====== */
 let db, cmdRef, statusRef, setRef;
 let fbAppInited = false, fbAuthed = false, fbListenersAttached = false;
 let fbConnected = false, fbVerified = false, localConnected = false, localPolling = false;
@@ -826,7 +1267,6 @@ let lastStatusTxt = '', lastTrkTxt = '', lastVolTxt = '', lastPmMode = '', lastC
 const TG={toggle_amp:['devAmp','AMP: '],toggle_mini:['devMini','MINI: '],toggle_minispk:['devMiniSpk','M-SPK: '],toggle_mixer:['devMixer','MIXER: '],toggle_mix2:['devMix2','UPS: '],toggle_spk:['devSpk','SPK: '],repeat_toggle:['btnRep','REPEAT '],shuffle_start:['btnShuf','SHUFFLE '],toggle_mute:['btnMute','MUTE ']};
 const FIXED={stop:'STOPPED',warning_bell:'BELL RINGING',play_mangla:'Play: Mangla',play:'PLAYING',play_arti:'Play: Today Arti',play_godi:'Play: Today Godi',play_dhun1:'Play: Dhun M',play_dhun2:'Play: Dhun E',f4_n:'NEXT TRACK',f4_p:'PREV TRACK',toggle_utsav:'SWITCHING MODE...',restart_esp:'RESTARTING...'};
 
-/* ⚡ INSTANT SMART-VERIFY: Checks if 1st Firebase packet's ESP32 time is within ±18s of live mobile time */
 function isRecentEspTime(tStr) {
   if (!tStr) return false;
   const s = String(tStr).trim().toUpperCase();
@@ -881,6 +1321,7 @@ function showPending(a){
   const txt=predictMsg(a);
   m.style.color='#00f59b'; m.style.borderLeftColor='#00f59b';
   m.textContent=txt; lastStatusTxt=txt;
+  return txt;
 }
 function gate(d){
   if (d.seq!==undefined) {
@@ -934,7 +1375,7 @@ function syncModuleTime(mode) {
     fetch(`http://${localIP}/timesync?y=${n.getFullYear()}&mo=${n.getMonth()+1}&d=${n.getDate()}&h=${n.getHours()}&m=${n.getMinutes()}&s=${n.getSeconds()}`, {signal: AbortSignal.timeout(2000)}).catch(()=>{});
   } else if (mode === 'online') {
     setTimeout(() => {
-      if (pendingSeq !== null || !cmdRef || !fbConnected || !fbVerified) return;
+      if (pendingSeq !== null || !cmdRef || !fbConnected || !fbVerified || isBlockedSelf) return;
       const n = new Date();
       cmdRef.set({
         action: 'timesync',
@@ -979,9 +1420,13 @@ function setMode(mode) {
 function attachFBListeners() {
   if (fbListenersAttached || !statusRef || !setRef) return;
   fbListenersAttached = true;
+  attachUserSecurity();
+
   db.ref(".info/connected").on("value", snap => {
     fbConnected = (snap.val() === true);
-    if (!fbConnected && Date.now() - BOOT_AT > 3000) {
+    if (fbConnected) {
+      syncPresence(true);
+    } else if (Date.now() - BOOT_AT > 3000) {
       fbVerified = false;
       clearTimeout(fbVerifyTimer);
       if (!localConnected) setMode('offline');
@@ -1073,7 +1518,6 @@ function initFB() {
   } catch(e) { fbConnected = false; fbVerified = false; }
 }
 
-/* ⚡ PARALLEL SCRIPT BOOT (DOWNLOADS ALL 3 AT ONCE, EXECUTES IN ORDER) */
 function loadScriptsParallel(base, files, onDone, onFail) {
   let failed = false, loaded = 0;
   files.forEach(file => {
@@ -1226,6 +1670,10 @@ function applyUtsavHeader(d) {
 }
 
 function cmd(a, f, t) {
+  if (isBlockedSelf) {
+    toast("🚫 તમને એડમિન દ્વારા બ્લોક કરવામાં આવ્યા છે");
+    return;
+  }
   if (a==='sync_settings') { if (fbConnected && fbVerified && cmdRef) cmdRef.set({action:a, folder:0, track:0, timestamp:nextTs()}); return; }
   if (!localConnected && !fbVerified) {
     toast((curModeStr === '' || curModeStr === 'checking') ? "⏳ કનેક્ટ થઈ રહ્યું છે... ૧ સેકન્ડ રાહ જુઓ" : "❌ મોડ્યુલ બંધ (OFFLINE) છે");
@@ -1249,7 +1697,8 @@ function cmd(a, f, t) {
   if(a==='f4_n') { curTrack = (curTrack % TRACKS.length) + 1; isF4Playing = true; if (tracksBuilt) highlightActiveTrack(curTrack); }
   if(a==='f4_p') { curTrack = (curTrack - 2 + TRACKS.length) % TRACKS.length + 1; isF4Playing = true; if (tracksBuilt) highlightActiveTrack(curTrack); }
   if(a==='stop') { isF4Playing = false; if (tracksBuilt) highlightActiveTrack(0); }
-  showPending(a);
+  const actTxt = showPending(a);
+  logUserAction(a === 'play' && f == 4 && TRACKS[t-1] ? TRACKS[t-1] : actTxt);
 
   setTimeout(() => {
     const viaFB = () => {
@@ -1277,6 +1726,10 @@ function cmd(a, f, t) {
 }
 
 function syncSettingsToCloud() {
+  if (isBlockedSelf) {
+    toast("🚫 તમને એડમિન દ્વારા બ્લોક કરવામાં આવ્યા છે");
+    return;
+  }
   if (!localConnected && !fbVerified) {
     toast("❌ મોડ્યુલ બંધ (OFFLINE) છે - સેવ ન થયું");
     return;
@@ -1294,6 +1747,7 @@ function syncSettingsToCloud() {
     if (c.type==='slot') { p[c.v[2]] = get24(c.id+'_e'); p[c.v[3]] = parseInt(document.getElementById(c.id+'_e_m').value) || 0; }
   });
   lastSettingsData = p;
+  logUserAction("SETTINGS SAVED");
 
   if (fbVerified && setRef && !localConnected) {
     setRef.update(p).then(() => {
@@ -1391,6 +1845,11 @@ function openTrackModal() {
 }
 function closeTrackModal() { $('trackModal').style.display = 'none'; }
 function selectCustomTrack(idx) {
+  if (isBlockedSelf) {
+    toast("🚫 તમને એડમિન દ્વારા બ્લોક કરવામાં આવ્યા છે");
+    closeTrackModal();
+    return;
+  }
   if (!localConnected && !fbVerified) {
     toast((curModeStr === '' || curModeStr === 'checking') ? "⏳ કનેક્ટ થઈ રહ્યું છે... ૧ સેકન્ડ રાહ જુઓ" : "❌ મોડ્યુલ બંધ (OFFLINE) છે");
     closeTrackModal();
@@ -1444,22 +1903,27 @@ function updateLocalClock() {
 }
 
 document.addEventListener('visibilitychange', () => {
-  if (!document.hidden) {
+  if (document.hidden) {
+    syncPresence(false);
+  } else {
     if (fbVerified && Date.now() - lastEspBeat > 8000) lastEspBeat = Date.now() - 8000;
     updateLocalClock();
     pollLocalOnce();
     if (!fbAuthed) initFB();
+    else syncPresence(true);
   }
 });
-window.addEventListener('online', () => { if (!fbAuthed) initFB(); pollLocalOnce(); });
+window.addEventListener('pagehide', () => syncPresence(false));
+window.addEventListener('online', () => { if (!fbAuthed) initFB(); else syncPresence(true); pollLocalOnce(); });
 
-// ⚡ INSTANT BOOT (FIREBASE STARTS FIRST FOR FASTEST ONLINE CONNECT)
+// ⚡ INSTANT BOOT
 bootFirebase();
 buildChakraImage();
 updateMuteIcon(false);
 updateLocalClock();
 setInterval(updateLocalClock, 1000);
 startLocalPoll();
+checkFirstTimeName();
 
 if (!IS_APP && 'serviceWorker' in navigator) {
   window.addEventListener('load', () => {
